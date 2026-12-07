@@ -68,12 +68,12 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
   };
 
   return (
-    <aside className="w-full bg-[#1C1A17] border border-[#2C2824] rounded-2xl p-5">
+    <aside className="w-full bg-surface border border-border-subtle rounded-2xl p-5">
       <div className="mb-4">
-        <h3 className="text-sm font-semibold text-[#F3EFE8]">
+        <h3 className="text-sm font-semibold text-ink">
           How much should we shrink?
         </h3>
-        <p className="text-xs text-[#9A9287] mt-0.5">
+        <p className="text-xs text-ink-muted mt-0.5">
           Pick a preset—you can always re-run a file if you want it smaller.
         </p>
       </div>
@@ -90,33 +90,33 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
               onClick={() => handleModeChange(m.id)}
               className={`w-full text-left p-3 rounded-xl border transition-all flex items-start justify-between gap-3 disabled:opacity-50 ${
                 active
-                  ? 'bg-[#26231F] border-[#52D1A2]/60 shadow-sm'
-                  : 'bg-[#171512]/70 border-[#2C2824] hover:border-[#3E3832] hover:bg-[#1F1C19]'
+                  ? 'bg-elevated-2 border-accent/60 shadow-sm'
+                  : 'bg-surface-alt/70 border-border-subtle hover:border-border-active hover:bg-[#1F1C19]'
               }`}
             >
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span
                     className={`text-xs font-semibold ${
-                      active ? 'text-[#F3EFE8]' : 'text-[#D6CFC5]'
+                      active ? 'text-ink' : 'text-ink-secondary'
                     }`}
                   >
                     {m.title}
                   </span>
                   {m.badge && (
-                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-[#52D1A2]/15 text-[#52D1A2]">
+                    <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-accent/15 text-accent">
                       {m.badge}
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-[#9A9287] mt-0.5 leading-relaxed">
+                <p className="text-[11px] text-ink-muted mt-0.5 leading-relaxed">
                   {m.subtitle}
                 </p>
               </div>
               <div
                 className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                   active
-                    ? 'bg-[#52D1A2] border-[#52D1A2] text-[#141210]'
+                    ? 'bg-accent border-accent text-on-accent'
                     : 'border-[#443E37]'
                 }`}
               >
@@ -129,13 +129,13 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
 
       {/* Target Size Controls */}
       {options.mode === 'target_size' && (
-        <div className="mt-4 pt-4 border-t border-[#2C2824] space-y-3">
+        <div className="mt-4 pt-4 border-t border-border-subtle space-y-3">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="target-mb"
-              className="text-xs font-medium text-[#D6CFC5] flex items-center gap-1.5"
+              className="text-xs font-medium text-ink-secondary flex items-center gap-1.5"
             >
-              <Target className="w-3.5 h-3.5 text-[#52D1A2]" />
+              <Target className="w-3.5 h-3.5 text-accent" />
               Keep each file under
             </label>
             <div className="flex items-center gap-1.5">
@@ -152,9 +152,9 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                     targetSizeMB: parseFloat(e.target.value) || 1,
                   })
                 }
-                className="w-18 px-2 py-1 bg-[#141210] border border-[#38322C] rounded-lg text-xs font-mono text-[#F3EFE8] text-right focus:border-[#52D1A2] focus:outline-none"
+                className="w-18 px-2 py-1 bg-canvas border border-border-strong rounded-lg text-xs font-mono text-ink text-right focus:border-accent focus:outline-none"
               />
-              <span className="text-xs text-[#9A9287]">MB</span>
+              <span className="text-xs text-ink-muted">MB</span>
             </div>
           </div>
 
@@ -172,8 +172,8 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                 onClick={() => setTargetPreset(preset.mb)}
                 className={`px-2 py-1 text-[11px] rounded-md border transition-colors ${
                   options.targetSizeMB === preset.mb
-                    ? 'border-[#52D1A2]/60 bg-[#52D1A2]/10 text-[#52D1A2]'
-                    : 'border-[#2C2824] bg-[#171512] hover:border-[#3E3832] text-[#A8A095]'
+                    ? 'border-accent/60 bg-accent/10 text-accent'
+                    : 'border-border-subtle bg-surface-alt hover:border-border-active text-ink-soft'
                 }`}
               >
                 {preset.label}
@@ -184,11 +184,11 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
       )}
 
       {/* Fine-Tuning Drawer */}
-      <div className="mt-4 pt-3.5 border-t border-[#2C2824]">
+      <div className="mt-4 pt-3.5 border-t border-border-subtle">
         <button
           type="button"
           onClick={() => setShowAdvanced(!showAdvanced)}
-          className="w-full flex items-center justify-between text-xs font-medium text-[#A8A095] hover:text-[#F3EFE8] transition-colors"
+          className="w-full flex items-center justify-between text-xs font-medium text-ink-soft hover:text-ink transition-colors"
         >
           <span className="flex items-center gap-1.5">
             <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -204,10 +204,10 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
         {showAdvanced && (
           <div className="mt-3.5 space-y-3 text-xs">
             {/* Quality Slider */}
-            <div className="bg-[#141210] p-3 rounded-xl border border-[#2C2824]">
+            <div className="bg-canvas p-3 rounded-xl border border-border-subtle">
               <div className="flex justify-between items-center mb-1.5">
-                <span className="text-[#D6CFC5] font-medium">Visual Quality</span>
-                <span className="font-mono tabular-nums text-[#52D1A2]">
+                <span className="text-ink-secondary font-medium">Visual Quality</span>
+                <span className="font-mono tabular-nums text-accent">
                   {Math.round(options.quality * 100)}%
                 </span>
               </div>
@@ -220,10 +220,10 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                 onChange={(e) =>
                   onChange({ ...options, quality: parseFloat(e.target.value) })
                 }
-                className="w-full accent-[#52D1A2] cursor-pointer"
+                className="w-full accent-[var(--accent-emerald)] cursor-pointer"
               />
-              <div className="mt-2.5 pt-2.5 border-t border-[#24201C] flex justify-between items-center">
-                <span className="text-[#9A9287]">Max Image Width</span>
+              <div className="mt-2.5 pt-2.5 border-t border-border-muted flex justify-between items-center">
+                <span className="text-ink-muted">Max Image Width</span>
                 <select
                   value={options.maxWidthOrHeight}
                   onChange={(e) =>
@@ -232,7 +232,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                       maxWidthOrHeight: parseInt(e.target.value, 10),
                     })
                   }
-                  className="bg-[#1C1A17] border border-[#38322C] rounded-md px-2 py-1 text-[#F3EFE8] focus:outline-none text-xs"
+                  className="bg-surface border border-border-strong rounded-md px-2 py-1 text-ink focus:outline-none text-xs"
                 >
                   <option value="3840">4K (3840 px)</option>
                   <option value="1920">Full HD (1920 px)</option>
@@ -243,9 +243,9 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
             </div>
 
             {/* Video Settings */}
-            <div className="bg-[#141210] p-3 rounded-xl border border-[#2C2824] space-y-2.5">
+            <div className="bg-canvas p-3 rounded-xl border border-border-subtle space-y-2.5">
               <div className="flex justify-between items-center">
-                <span className="text-[#D6CFC5] font-medium">Video Resolution</span>
+                <span className="text-ink-secondary font-medium">Video Resolution</span>
                 <select
                   value={options.videoResolution}
                   onChange={(e) =>
@@ -254,7 +254,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                       videoResolution: e.target.value as CompressionOptions['videoResolution'],
                     })
                   }
-                  className="bg-[#1C1A17] border border-[#38322C] rounded-md px-2 py-1 text-[#F3EFE8] focus:outline-none text-xs"
+                  className="bg-surface border border-border-strong rounded-md px-2 py-1 text-ink focus:outline-none text-xs"
                 >
                   <option value="original">Original</option>
                   <option value="1080p">1080p</option>
@@ -263,7 +263,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                 </select>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-[#D6CFC5] font-medium">Video Bitrate</span>
+                <span className="text-ink-secondary font-medium">Video Bitrate</span>
                 <select
                   value={options.videoBitrateKbps}
                   onChange={(e) =>
@@ -272,7 +272,7 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
                       videoBitrateKbps: parseInt(e.target.value, 10),
                     })
                   }
-                  className="bg-[#1C1A17] border border-[#38322C] rounded-md px-2 py-1 text-[#F3EFE8] focus:outline-none text-xs"
+                  className="bg-surface border border-border-strong rounded-md px-2 py-1 text-ink focus:outline-none text-xs"
                 >
                   <option value="8000">8.0 Mbps</option>
                   <option value="6000">6.0 Mbps</option>
@@ -285,37 +285,37 @@ export const CompressionSettings: React.FC<CompressionSettingsProps> = ({
             </div>
 
             {/* Checkboxes */}
-            <div className="bg-[#141210] p-3 rounded-xl border border-[#2C2824] space-y-2">
-              <label className="flex items-center gap-2 cursor-pointer text-[#D6CFC5]">
+            <div className="bg-canvas p-3 rounded-xl border border-border-subtle space-y-2">
+              <label className="flex items-center gap-2 cursor-pointer text-ink-secondary">
                 <input
                   type="checkbox"
                   checked={options.videoPreserveAudio}
                   onChange={(e) =>
                     onChange({ ...options, videoPreserveAudio: e.target.checked })
                   }
-                  className="rounded accent-[#52D1A2]"
+                  className="rounded accent-[var(--accent-emerald)]"
                 />
                 <span>Keep video audio</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer text-[#D6CFC5]">
+              <label className="flex items-center gap-2 cursor-pointer text-ink-secondary">
                 <input
                   type="checkbox"
                   checked={options.convertImagesToWebP}
                   onChange={(e) =>
                     onChange({ ...options, convertImagesToWebP: e.target.checked })
                   }
-                  className="rounded accent-[#52D1A2]"
+                  className="rounded accent-[var(--accent-emerald)]"
                 />
                 <span>Convert photos to WebP</span>
               </label>
-              <label className="flex items-center gap-2 cursor-pointer text-[#D6CFC5]">
+              <label className="flex items-center gap-2 cursor-pointer text-ink-secondary">
                 <input
                   type="checkbox"
                   checked={options.stripMetadata}
                   onChange={(e) =>
                     onChange({ ...options, stripMetadata: e.target.checked })
                   }
-                  className="rounded accent-[#52D1A2]"
+                  className="rounded accent-[var(--accent-emerald)]"
                 />
                 <span>Strip hidden metadata & EXIF</span>
               </label>

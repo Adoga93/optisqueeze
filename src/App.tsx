@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import JSZip from 'jszip';
 import {
   FileItem,
@@ -18,6 +18,13 @@ import { CompressionGuideModal, PrivacyModal } from './components/Modals';
 import { ShieldCheck, Info } from 'lucide-react';
 
 export default function App() {
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('optisqueeze-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
   const [workspaceTab, setWorkspaceTab] = useState<'compress' | 'merge' | 'convert'>('compress');
   const [items, setItems] = useState<FileItem[]>([]);
   const [options, setOptions] = useState<CompressionOptions>(DEFAULT_COMPRESSION_OPTIONS);
@@ -25,6 +32,19 @@ export default function App() {
   const [inspectingItem, setInspectingItem] = useState<FileItem | null>(null);
   const [showGuide, setShowGuide] = useState<boolean>(false);
   const [showPrivacy, setShowPrivacy] = useState<boolean>(false);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try {
+      localStorage.setItem('optisqueeze-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
 
   const handleFilesAdded = useCallback(async (files: File[]) => {
     const newItems: FileItem[] = files.map((file) => {
@@ -159,12 +179,14 @@ export default function App() {
   const completedCount = items.filter((i) => i.status === 'completed').length;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#141210] text-[#F3EFE8]">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink transition-colors duration-150">
       <Header
         queueCount={items.length}
         completedCount={completedCount}
         isCompressing={isCompressing}
         activeMode={workspaceTab}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         onSelectMode={setWorkspaceTab}
         onDownloadAllZip={handleDownloadAllZip}
         onClearQueue={handleClearQueue}
@@ -177,17 +199,17 @@ export default function App() {
           <>
             {/* Calm, Human Editorial Intro */}
             <div className="max-w-2xl mb-8">
-              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52D1A2] mb-2.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent mb-2.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Private by design · Everything stays on your device</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#F3EFE8] leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink leading-tight">
                 Smaller files,{' '}
-                <span className="font-editorial italic font-normal text-[#EAE0D0] text-[1.08em]">
+                <span className="font-editorial italic font-normal text-ink-secondary text-[1.08em]">
                   without the upload wait.
                 </span>
               </h1>
-              <p className="text-sm text-[#A8A095] mt-2 leading-relaxed">
+              <p className="text-sm text-ink-soft mt-2 leading-relaxed">
                 Shrink heavy PowerPoints, image-heavy PDFs, photos, and clips right in your browser. No file size caps, no account required.
               </p>
             </div>
@@ -212,15 +234,15 @@ export default function App() {
                 />
 
                 {items.length === 0 && (
-                  <section className="mt-8 pt-6 border-t border-[#26231F]">
+                  <section className="mt-8 pt-6 border-t border-border-subtle">
                     <div className="flex items-center justify-between mb-4">
-                      <h2 className="text-xs font-semibold uppercase tracking-wider text-[#8D857B]">
+                      <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-subtle">
                         What happens under the hood
                       </h2>
                       <button
                         type="button"
                         onClick={() => setShowGuide(true)}
-                        className="text-xs text-[#52D1A2] hover:text-[#6BE0B4] font-medium flex items-center gap-1"
+                        className="text-xs text-accent hover:text-accent-hover font-medium flex items-center gap-1"
                       >
                         <Info className="w-3.5 h-3.5" />
                         Technical details
@@ -228,29 +250,29 @@ export default function App() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                      <div className="p-4 bg-[#1C1A17]/60 border border-[#2C2824] rounded-xl">
-                        <span className="text-[#F28B82] font-semibold block mb-1">
+                      <div className="p-4 bg-surface border border-border-subtle rounded-xl shadow-xs">
+                        <span className="text-red-accent font-semibold block mb-1">
                           Image-heavy PDFs
                         </span>
-                        <p className="text-[#9A9287] leading-relaxed">
+                        <p className="text-ink-muted leading-relaxed">
                           Compacts PDF streams first, then automatically resamples bloated scanned or slide pages when needed.
                         </p>
                       </div>
 
-                      <div className="p-4 bg-[#1C1A17]/60 border border-[#2C2824] rounded-xl">
-                        <span className="text-[#F5B971] font-semibold block mb-1">
+                      <div className="p-4 bg-surface border border-border-subtle rounded-xl shadow-xs">
+                        <span className="text-amber-accent font-semibold block mb-1">
                           PowerPoint &amp; Word
                         </span>
-                        <p className="text-[#9A9287] leading-relaxed">
+                        <p className="text-ink-muted leading-relaxed">
                           Unpacks embedded 4K screenshots inside slides and docs, scales them cleanly, and repacks the file.
                         </p>
                       </div>
 
-                      <div className="p-4 bg-[#1C1A17]/60 border border-[#2C2824] rounded-xl">
-                        <span className="text-[#52D1A2] font-semibold block mb-1">
+                      <div className="p-4 bg-surface border border-border-subtle rounded-xl shadow-xs">
+                        <span className="text-accent font-semibold block mb-1">
                           Photos &amp; Media
                         </span>
-                        <p className="text-[#9A9287] leading-relaxed">
+                        <p className="text-ink-muted leading-relaxed">
                           Strips hidden camera metadata and lets you inspect the before/after side-by-side before saving.
                         </p>
                       </div>
@@ -295,10 +317,10 @@ export default function App() {
         onClose={() => setShowPrivacy(false)}
       />
 
-      <footer className="w-full border-t border-[#24201C] bg-[#141210] py-6 mt-14 text-xs text-[#8D857B]">
+      <footer className="w-full border-t border-border-muted bg-canvas py-6 mt-14 text-xs text-ink-subtle">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#C8C0B4]">OptiSqueeze</span>
+            <span className="font-semibold text-ink-secondary">OptiSqueeze</span>
             <span>·</span>
             <span>Runs locally in your browser. Your files never leave your computer.</span>
           </div>
@@ -307,14 +329,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowPrivacy(true)}
-              className="hover:text-[#F3EFE8] transition-colors"
+              className="hover:text-ink transition-colors"
             >
               Privacy
             </button>
             <button
               type="button"
               onClick={() => setShowGuide(true)}
-              className="hover:text-[#F3EFE8] transition-colors"
+              className="hover:text-ink transition-colors"
             >
               How it works
             </button>

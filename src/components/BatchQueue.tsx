@@ -53,17 +53,17 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
   const renderFileIcon = (cat: FileTypeCategory) => {
     switch (cat) {
       case 'presentation':
-        return <Presentation className="w-4 h-4 text-[#F5B971]" />;
+        return <Presentation className="w-4 h-4 text-amber-accent" />;
       case 'pdf':
-        return <FileText className="w-4 h-4 text-[#F28B82]" />;
+        return <FileText className="w-4 h-4 text-red-accent" />;
       case 'document':
-        return <FileSpreadsheet className="w-4 h-4 text-[#7DD3FC]" />;
+        return <FileSpreadsheet className="w-4 h-4 text-sky-accent" />;
       case 'image':
-        return <ImageIcon className="w-4 h-4 text-[#52D1A2]" />;
+        return <ImageIcon className="w-4 h-4 text-accent" />;
       case 'video':
-        return <Video className="w-4 h-4 text-[#C4B5FD]" />;
+        return <Video className="w-4 h-4 text-violet-accent" />;
       default:
-        return <FileIcon className="w-4 h-4 text-[#9A9287]" />;
+        return <FileIcon className="w-4 h-4 text-ink-muted" />;
     }
   };
 
@@ -71,45 +71,45 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
     <div id="queue-section" className="w-full mt-5">
       {/* Compact Summary Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
-        <div className="p-3.5 bg-[#1C1A17] border border-[#2C2824] rounded-xl">
-          <span className="text-[11px] text-[#9A9287] block mb-0.5">Added</span>
+        <div className="p-3.5 bg-surface border border-border-subtle rounded-xl">
+          <span className="text-[11px] text-ink-muted block mb-0.5">Added</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base font-bold font-mono tabular-nums text-[#F3EFE8]">
+            <span className="text-base font-bold font-mono tabular-nums text-ink">
               {items.length} {items.length === 1 ? 'file' : 'files'}
             </span>
-            <span className="text-[11px] text-[#9A9287]">
+            <span className="text-[11px] text-ink-muted">
               ({formatBytes(totalOriginal)})
             </span>
           </div>
         </div>
 
-        <div className="p-3.5 bg-[#1C1A17] border border-[#2C2824] rounded-xl">
-          <span className="text-[11px] text-[#9A9287] block mb-0.5">New Size</span>
+        <div className="p-3.5 bg-surface border border-border-subtle rounded-xl">
+          <span className="text-[11px] text-ink-muted block mb-0.5">New Size</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base font-bold font-mono tabular-nums text-[#52D1A2]">
+            <span className="text-base font-bold font-mono tabular-nums text-accent">
               {completedItems.length > 0 ? formatBytes(totalCompressed) : '—'}
             </span>
-            <span className="text-[11px] text-[#9A9287]">
+            <span className="text-[11px] text-ink-muted">
               {completedItems.length}/{items.length} ready
             </span>
           </div>
         </div>
 
-        <div className="p-3.5 bg-[#1C1A17] border border-[#2C2824] rounded-xl">
-          <span className="text-[11px] text-[#9A9287] block mb-0.5">Space Saved</span>
-          <span className="text-base font-bold font-mono tabular-nums text-[#52D1A2]">
+        <div className="p-3.5 bg-surface border border-border-subtle rounded-xl">
+          <span className="text-[11px] text-ink-muted block mb-0.5">Space Saved</span>
+          <span className="text-base font-bold font-mono tabular-nums text-accent">
             {completedItems.length > 0 ? `-${formatBytes(totalSaved)}` : '0 B'}
           </span>
         </div>
 
-        <div className="p-3.5 bg-[#1C1A17] border border-[#2C2824] rounded-xl">
-          <span className="text-[11px] text-[#9A9287] block mb-0.5">Reduction</span>
+        <div className="p-3.5 bg-surface border border-border-subtle rounded-xl">
+          <span className="text-[11px] text-ink-muted block mb-0.5">Reduction</span>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-base font-bold font-mono tabular-nums text-[#52D1A2]">
+            <span className="text-base font-bold font-mono tabular-nums text-accent">
               {completedItems.length > 0 ? `${overallPercent}%` : '—'}
             </span>
             {completedItems.length > 0 && (
-              <span className="text-[11px] text-[#9A9287]">smaller</span>
+              <span className="text-[11px] text-ink-muted">smaller</span>
             )}
           </div>
         </div>
@@ -118,8 +118,8 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
       {/* Action Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-3 px-0.5">
         <div className="flex items-center gap-2.5">
-          <h3 className="text-sm font-semibold text-[#F3EFE8]">Your Files</h3>
-          <span className="text-xs text-[#9A9287]">
+          <h3 className="text-sm font-semibold text-ink">Your Files</h3>
+          <span className="text-xs text-ink-muted">
             {completedItems.length} done · {pendingCount} waiting
           </span>
         </div>
@@ -130,7 +130,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
               type="button"
               disabled={isCompressing}
               onClick={onCompressAll}
-              className="px-4 py-2 text-xs font-semibold text-[#141210] bg-[#52D1A2] hover:bg-[#6BE0B4] rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
+              className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-xl transition-colors flex items-center gap-1.5 disabled:opacity-50"
             >
               {isCompressing ? (
                 <>
@@ -150,9 +150,9 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
             <button
               type="button"
               onClick={onDownloadAllZip}
-              className="px-3.5 py-2 text-xs font-medium text-[#F3EFE8] bg-[#26231F] hover:bg-[#302C27] border border-[#38322C] rounded-xl transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2 text-xs font-medium text-ink bg-elevated-2 hover:bg-active border border-border-strong rounded-xl transition-colors flex items-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5 text-[#52D1A2]" />
+              <Download className="w-3.5 h-3.5 text-accent" />
               {completedItems.length === 1 ? 'Download File' : 'Download ZIP'}
             </button>
           )}
@@ -160,11 +160,11 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
       </div>
 
       {/* File List */}
-      <div className="border border-[#2C2824] rounded-2xl overflow-hidden bg-[#1C1A17]/80">
+      <div className="border border-border-subtle rounded-2xl overflow-hidden bg-surface/80">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#2C2824] bg-[#181613] text-[#9A9287] font-medium">
+              <tr className="border-b border-border-subtle bg-[#181613] text-ink-muted font-medium">
                 <th className="py-3 px-4">File</th>
                 <th className="py-3 px-3 text-right">Before</th>
                 <th className="py-3 px-3 text-right">After</th>
@@ -184,17 +184,17 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                   >
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5 max-w-xs sm:max-w-sm">
-                        <div className="shrink-0 p-1.5 rounded-lg bg-[#141210] border border-[#2C2824]">
+                        <div className="shrink-0 p-1.5 rounded-lg bg-canvas border border-border-subtle">
                           {renderFileIcon(item.typeCategory)}
                         </div>
                         <div className="truncate">
                           <span
-                            className="font-medium text-[#F3EFE8] block truncate"
+                            className="font-medium text-ink block truncate"
                             title={item.name}
                           >
                             {item.name}
                           </span>
-                          <span className="text-[11px] text-[#8D857B] capitalize">
+                          <span className="text-[11px] text-ink-subtle capitalize">
                             {item.typeCategory}
                             {item.stats?.details ? ` · ${item.stats.details}` : ''}
                           </span>
@@ -202,33 +202,33 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                       </div>
                     </td>
 
-                    <td className="py-3 px-3 text-right font-mono tabular-nums text-[#C8C0B4] whitespace-nowrap">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums text-ink-secondary whitespace-nowrap">
                       {formatBytes(item.originalSize)}
                     </td>
 
                     <td className="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                       {hasCompressed ? (
-                        <span className="text-[#52D1A2] font-semibold">
+                        <span className="text-accent font-semibold">
                           {formatBytes(item.compressedSize!)}
                         </span>
                       ) : (
-                        <span className="text-[#6E675F]">—</span>
+                        <span className="text-ink-faint">—</span>
                       )}
                     </td>
 
                     <td className="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                       {hasCompressed ? (
-                        <span className="inline-flex items-center gap-1 text-[#52D1A2] bg-[#52D1A2]/10 px-2 py-0.5 rounded-md font-medium">
+                        <span className="inline-flex items-center gap-1 text-accent bg-accent/10 px-2 py-0.5 rounded-md font-medium">
                           -{item.savingsPercent}%
                         </span>
                       ) : (
-                        <span className="text-[#6E675F]">—</span>
+                        <span className="text-ink-faint">—</span>
                       )}
                     </td>
 
                     <td className="py-3 px-4 min-w-[170px]">
                       {item.status === 'idle' && (
-                        <span className="text-[#9A9287] flex items-center gap-1.5">
+                        <span className="text-ink-muted flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#6E675F]" />
                           Waiting
                         </span>
@@ -236,9 +236,9 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
 
                       {item.status === 'compressing' && (
                         <div className="w-full">
-                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#D6CFC5] mb-1">
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-ink-secondary mb-1">
                             <span
-                              className="flex items-center gap-1 text-[#52D1A2] truncate max-w-[190px]"
+                              className="flex items-center gap-1 text-accent truncate max-w-[190px]"
                               title={item.statusText}
                             >
                               <Loader2 className="w-3 h-3 animate-spin shrink-0" />
@@ -248,9 +248,9 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                               {item.progress}%
                             </span>
                           </div>
-                          <div className="w-full h-1.5 bg-[#2C2824] rounded-full overflow-hidden">
+                          <div className="w-full h-1.5 bg-elevated rounded-full overflow-hidden">
                             <div
-                              className="h-full bg-[#52D1A2] transition-all duration-150"
+                              className="h-full bg-accent transition-all duration-150"
                               style={{ width: `${item.progress}%` }}
                             />
                           </div>
@@ -258,11 +258,11 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                       )}
 
                       {item.status === 'completed' && (
-                        <div className="flex items-center gap-1.5 text-[#D6CFC5]">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#52D1A2] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-ink-secondary">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
                           <span>Done</span>
                           {item.durationMs && (
-                            <span className="text-[#8D857B] font-mono text-[11px]">
+                            <span className="text-ink-subtle font-mono text-[11px]">
                               · {item.durationMs < 1000 ? `${item.durationMs}ms` : `${(item.durationMs / 1000).toFixed(1)}s`}
                             </span>
                           )}
@@ -271,7 +271,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
 
                       {item.status === 'error' && (
                         <div
-                          className="flex items-center gap-1.5 text-[#F28B82] text-[11px]"
+                          className="flex items-center gap-1.5 text-red-accent text-[11px]"
                           title={item.error}
                         >
                           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -289,7 +289,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                             type="button"
                             disabled={isCompressing}
                             onClick={() => onCompressSingle(item.id)}
-                            className="px-2.5 py-1 text-xs rounded-lg bg-[#26231F] hover:bg-[#302C27] text-[#F3EFE8] transition-colors border border-[#38322C]"
+                            className="px-2.5 py-1 text-xs rounded-lg bg-elevated-2 hover:bg-active text-ink transition-colors border border-border-strong"
                           >
                             Shrink
                           </button>
@@ -301,7 +301,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                               type="button"
                               disabled={isCompressing}
                               onClick={() => onCompressSingle(item.id)}
-                              className="p-1.5 rounded-lg text-[#9A9287] hover:text-[#F3EFE8] hover:bg-[#26231F] transition-colors disabled:opacity-40"
+                              className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-elevated-2 transition-colors disabled:opacity-40"
                               title="Re-run with current settings"
                               aria-label="Re-run"
                             >
@@ -311,11 +311,11 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                             <button
                               type="button"
                               onClick={() => onInspectItem(item)}
-                              className="p-1.5 rounded-lg text-[#9A9287] hover:text-[#F3EFE8] hover:bg-[#26231F] transition-colors"
+                              className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-elevated-2 transition-colors"
                               title="Compare before & after"
                               aria-label="Compare quality"
                             >
-                              <Eye className="w-4 h-4 text-[#52D1A2]" />
+                              <Eye className="w-4 h-4 text-accent" />
                             </button>
 
                             <button
@@ -325,7 +325,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                                   downloadBlob(item.compressedBlob, item.compressedName);
                                 }
                               }}
-                              className="p-1.5 rounded-lg text-[#9A9287] hover:text-[#F3EFE8] hover:bg-[#26231F] transition-colors"
+                              className="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-elevated-2 transition-colors"
                               title="Download file"
                               aria-label="Download"
                             >
@@ -338,7 +338,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                           <button
                             type="button"
                             onClick={() => onCompressSingle(item.id)}
-                            className="px-2.5 py-1 text-xs rounded-lg bg-[#26231F] hover:bg-[#302C27] text-[#D6CFC5] transition-colors"
+                            className="px-2.5 py-1 text-xs rounded-lg bg-elevated-2 hover:bg-active text-ink-secondary transition-colors"
                           >
                             Retry
                           </button>
@@ -348,7 +348,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                           type="button"
                           disabled={isCompressing && item.status === 'compressing'}
                           onClick={() => onRemoveItem(item.id)}
-                          className="p-1.5 rounded-lg text-[#7B736A] hover:text-[#F28B82] hover:bg-[#26231F] transition-colors disabled:opacity-30"
+                          className="p-1.5 rounded-lg text-[#7B736A] hover:text-red-accent hover:bg-elevated-2 transition-colors disabled:opacity-30"
                           title="Remove"
                           aria-label="Remove"
                         >

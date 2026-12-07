@@ -1,9 +1,89 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #F3EFEA;
+  --bg-elevated: #EFECE6;
+  --bg-elevated-2: #E8E3DB;
+  --bg-active: #FFFFFF;
+  --border-subtle: #E5E0D8;
+  --border-strong: #D4CDC2;
+  --border-active: #C4BCB0;
+  --border-muted: #EAE5DD;
+  --text-primary: #181614;
+  --text-secondary: #47423B;
+  --text-muted: #6B645B;
+  --text-soft: #5C564E;
+  --text-subtle: #7D756C;
+  --text-faint: #8E867C;
+  --accent-emerald: #0E9F6E;
+  --accent-emerald-hover: #0B875D;
+  --accent-on-emerald: #FFFFFF;
+  --accent-amber: #B45309;
+  --accent-sky: #0284C7;
+  --accent-red: #DC2626;
+  --accent-violet: #7C3AED;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg-canvas: #141210;
+  --bg-surface: #1C1A17;
+  --bg-surface-alt: #171512;
+  --bg-elevated: #23201C;
+  --bg-elevated-2: #26231F;
+  --bg-active: #2A2622;
+  --border-subtle: #2C2824;
+  --border-strong: #38322C;
+  --border-active: #3C3731;
+  --border-muted: #24201C;
+  --text-primary: #F3EFE8;
+  --text-secondary: #D6CFC5;
+  --text-muted: #9A9287;
+  --text-soft: #A8A095;
+  --text-subtle: #8D857B;
+  --text-faint: #6E675F;
+  --accent-emerald: #52D1A2;
+  --accent-emerald-hover: #6BE0B4;
+  --accent-on-emerald: #141210;
+  --accent-amber: #F5B971;
+  --accent-sky: #7DD3FC;
+  --accent-red: #F28B82;
+  --accent-violet: #C4B5FD;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-alt: var(--bg-surface-alt);
+  --color-elevated: var(--bg-elevated);
+  --color-elevated-2: var(--bg-elevated-2);
+  --color-active: var(--bg-active);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-active: var(--border-active);
+  --color-border-muted: var(--border-muted);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-soft: var(--text-soft);
+  --color-ink-subtle: var(--text-subtle);
+  --color-ink-faint: var(--text-faint);
+  --color-accent: var(--accent-emerald);
+  --color-accent-hover: var(--accent-emerald-hover);
+  --color-on-accent: var(--accent-on-emerald);
+  --color-amber-accent: var(--accent-amber);
+  --color-sky-accent: var(--accent-sky);
+  --color-red-accent: var(--accent-red);
+  --color-violet-accent: var(--accent-violet);
+}
+
 @layer base {
   body {
-    background-color: #141210;
-    color: #F3EFE8;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 }
 

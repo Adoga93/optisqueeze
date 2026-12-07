@@ -12,8 +12,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('optisqueeze-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#141210] text-[#F3EFE8] antialiased selection:bg-[#52D1A2] selection:text-[#141210] font-['Plus_Jakarta_Sans',sans-serif]">
+  <body class="bg-canvas text-ink antialiased selection:bg-accent selection:text-on-accent font-['Plus_Jakarta_Sans',sans-serif] transition-colors duration-150">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
