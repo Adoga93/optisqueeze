@@ -50,14 +50,14 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-5xl bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <div className="relative w-full max-w-5xl bg-surface border border-border-subtle rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-neutral-800 flex items-center justify-between gap-4 bg-neutral-950/60">
+        <div className="px-6 py-4 border-b border-border-subtle flex items-center justify-between gap-4 bg-surface-alt/60">
           <div className="min-w-0">
-            <h3 className="text-base font-bold text-white truncate flex items-center gap-2">
+            <h3 className="text-base font-bold text-ink truncate flex items-center gap-2">
               <span>Quality Verification & Inspection</span>
             </h3>
-            <p className="text-xs text-neutral-400 truncate mt-0.5">
+            <p className="text-xs text-ink-muted truncate mt-0.5">
               {item.name}
             </p>
           </div>
@@ -65,14 +65,14 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={handleDownload}
-              className="px-3.5 py-1.5 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-1.5 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg transition-colors flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               Download Result
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800 transition-colors"
+              className="p-1.5 text-ink-muted hover:text-ink rounded-lg hover:bg-elevated transition-colors"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -81,21 +81,21 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
         </div>
 
         {/* Compression Metrics Banner */}
-        <div className="px-6 py-3 bg-neutral-950 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+        <div className="px-6 py-3 bg-surface-alt border-b border-border-subtle flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-4">
             <div>
-              <span className="text-neutral-500 block text-[10px] uppercase tracking-wider font-sans">Original Size</span>
-              <span className="text-neutral-300 tabular-nums font-semibold">{formatBytes(item.originalSize)}</span>
+              <span className="text-ink-subtle block text-[10px] uppercase tracking-wider font-sans">Original Size</span>
+              <span className="text-ink-secondary tabular-nums font-semibold">{formatBytes(item.originalSize)}</span>
             </div>
-            <ArrowRight className="w-4 h-4 text-neutral-600" />
+            <ArrowRight className="w-4 h-4 text-ink-faint" />
             <div>
-              <span className="text-neutral-500 block text-[10px] uppercase tracking-wider font-sans">Compressed Size</span>
+              <span className="text-ink-subtle block text-[10px] uppercase tracking-wider font-sans">Compressed Size</span>
               <span className="text-emerald-400 tabular-nums font-semibold">
                 {item.compressedSize ? formatBytes(item.compressedSize) : '—'}
               </span>
             </div>
             <div>
-              <span className="text-neutral-500 block text-[10px] uppercase tracking-wider font-sans">Reduction</span>
+              <span className="text-ink-subtle block text-[10px] uppercase tracking-wider font-sans">Reduction</span>
               <span className="text-emerald-400 tabular-nums font-semibold">
                 -{item.savingsPercent}%
               </span>
@@ -107,7 +107,7 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
               <button
                 onClick={() => setViewMode('split')}
                 className={`p-1.5 rounded text-xs flex items-center gap-1 ${
-                  viewMode === 'split' ? 'bg-neutral-800 text-white' : 'text-neutral-400 hover:text-white'
+                  viewMode === 'split' ? 'bg-elevated text-ink' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <Split className="w-3.5 h-3.5" />
@@ -116,26 +116,26 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
               <button
                 onClick={() => setViewMode('side-by-side')}
                 className={`p-1.5 rounded text-xs flex items-center gap-1 ${
-                  viewMode === 'side-by-side' ? 'bg-neutral-800 text-white' : 'text-neutral-400 hover:text-white'
+                  viewMode === 'side-by-side' ? 'bg-elevated text-ink' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 <Columns2 className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Side by Side</span>
               </button>
-              <div className="h-4 w-px bg-neutral-800 mx-1" />
+              <div className="h-4 w-px bg-elevated mx-1" />
               <button
                 onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))}
-                className="p-1.5 text-neutral-400 hover:text-white"
+                className="p-1.5 text-ink-muted hover:text-ink"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-neutral-400 tabular-nums w-10 text-center">
+              <span className="text-ink-muted tabular-nums w-10 text-center">
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 onClick={() => setZoom((z) => Math.min(3, z + 0.25))}
-                className="p-1.5 text-neutral-400 hover:text-white"
+                className="p-1.5 text-ink-muted hover:text-ink"
                 title="Zoom In"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
@@ -145,11 +145,11 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
         </div>
 
         {/* Viewport Content */}
-        <div className="flex-1 overflow-auto p-6 bg-neutral-950/40 flex items-center justify-center min-h-[360px]">
+        <div className="flex-1 overflow-auto p-6 bg-surface-alt/40 flex items-center justify-center min-h-[360px]">
           {isMedia && origUrl && item.compressedUrl && (
             <div className="w-full flex flex-col items-center justify-center">
               {viewMode === 'split' ? (
-                <div className="relative max-w-3xl w-full select-none rounded-xl overflow-hidden border border-neutral-800 bg-neutral-900 shadow-xl">
+                <div className="relative max-w-3xl w-full select-none rounded-xl overflow-hidden border border-border-subtle bg-surface shadow-xl">
                   <div
                     className="relative overflow-hidden transition-transform duration-75 origin-center"
                     style={{ transform: `scale(${zoom})` }}
@@ -178,15 +178,15 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
                       className="absolute top-0 bottom-0 w-0.5 bg-emerald-400 cursor-ew-resize pointer-events-none"
                       style={{ left: `${sliderPos}%` }}
                     >
-                      <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-emerald-400 text-neutral-950 flex items-center justify-center shadow-lg font-bold text-[10px]">
+                      <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-accent text-on-accent flex items-center justify-center shadow-lg font-bold text-[10px]">
                         ↔
                       </div>
                     </div>
                   </div>
 
                   {/* Interactive Slider Bar */}
-                  <div className="p-3 bg-neutral-900 border-t border-neutral-800 flex items-center justify-between text-xs text-neutral-400">
-                    <span className="font-semibold text-neutral-300">Original (Left)</span>
+                  <div className="p-3 bg-surface border-t border-border-subtle flex items-center justify-between text-xs text-ink-muted">
+                    <span className="font-semibold text-ink-secondary">Original (Left)</span>
                     <input
                       type="range"
                       min="0"
@@ -204,10 +204,10 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
                   className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl transition-transform origin-center"
                   style={{ transform: `scale(${zoom})` }}
                 >
-                  <div className="border border-neutral-800 rounded-xl overflow-hidden bg-neutral-900">
-                    <div className="px-3 py-2 bg-neutral-950 text-xs font-semibold text-neutral-300 border-b border-neutral-800 flex justify-between">
+                  <div className="border border-border-subtle rounded-xl overflow-hidden bg-surface">
+                    <div className="px-3 py-2 bg-surface-alt text-xs font-semibold text-ink-secondary border-b border-border-subtle flex justify-between">
                       <span>Original</span>
-                      <span className="font-mono tabular-nums text-neutral-400">{formatBytes(item.originalSize)}</span>
+                      <span className="font-mono tabular-nums text-ink-muted">{formatBytes(item.originalSize)}</span>
                     </div>
                     <img
                       src={origUrl}
@@ -215,8 +215,8 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
                       className="w-full max-h-[420px] object-contain p-2"
                     />
                   </div>
-                  <div className="border border-emerald-500/30 rounded-xl overflow-hidden bg-neutral-900">
-                    <div className="px-3 py-2 bg-neutral-950 text-xs font-semibold text-emerald-400 border-b border-neutral-800 flex justify-between">
+                  <div className="border border-emerald-500/30 rounded-xl overflow-hidden bg-surface">
+                    <div className="px-3 py-2 bg-surface-alt text-xs font-semibold text-emerald-400 border-b border-border-subtle flex justify-between">
                       <span>Compressed ({item.savingsPercent}% Smaller)</span>
                       <span className="font-mono tabular-nums">{item.compressedSize ? formatBytes(item.compressedSize) : ''}</span>
                     </div>
@@ -234,18 +234,18 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
           {isVideo && item.compressedUrl && origUrl && (
             <div className="space-y-4 w-full max-w-4xl">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-                <div className="border border-neutral-800 rounded-xl overflow-hidden bg-neutral-900">
-                  <div className="px-3 py-2 bg-neutral-950 text-xs font-semibold text-neutral-300 border-b border-neutral-800 flex justify-between">
+                <div className="border border-border-subtle rounded-xl overflow-hidden bg-surface">
+                  <div className="px-3 py-2 bg-surface-alt text-xs font-semibold text-ink-secondary border-b border-border-subtle flex justify-between">
                     <span>Source Video</span>
-                    <span className="font-mono tabular-nums text-neutral-400">
+                    <span className="font-mono tabular-nums text-ink-muted">
                       {formatBytes(item.originalSize)}
                       {item.stats?.resolutionBefore ? ` · ${item.stats.resolutionBefore}` : ''}
                     </span>
                   </div>
                   <video src={origUrl} controls playsInline preload="metadata" className="w-full max-h-[380px] bg-black" />
                 </div>
-                <div className="border border-emerald-500/30 rounded-xl overflow-hidden bg-neutral-900">
-                  <div className="px-3 py-2 bg-neutral-950 text-xs font-semibold text-emerald-400 border-b border-neutral-800 flex justify-between">
+                <div className="border border-emerald-500/30 rounded-xl overflow-hidden bg-surface">
+                  <div className="px-3 py-2 bg-surface-alt text-xs font-semibold text-emerald-400 border-b border-border-subtle flex justify-between">
                     <span>Compressed (-{item.savingsPercent}%)</span>
                     <span className="font-mono tabular-nums">
                       {formatBytes(item.compressedSize!)}
@@ -256,7 +256,7 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
                 </div>
               </div>
               {item.stats?.details && (
-                <p className="text-center text-xs text-neutral-400 font-mono">
+                <p className="text-center text-xs text-ink-muted font-mono">
                   {item.stats.details}
                 </p>
               )}
@@ -268,27 +268,27 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
               <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <h4 className="text-lg font-bold text-white mb-2">
+              <h4 className="text-lg font-bold text-ink mb-2">
                 Document Structure Optimized
               </h4>
-              <p className="text-xs text-neutral-400 mb-6 leading-relaxed">
+              <p className="text-xs text-ink-muted mb-6 leading-relaxed">
                 {item.stats?.details || 'All internal uncompressed streams, metadata, and embedded media assets have been compacted using maximum Deflate Level 9 compression.'}
               </p>
 
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-4 text-xs font-mono text-left space-y-2">
-                <div className="flex justify-between text-neutral-400">
+              <div className="bg-surface border border-border-subtle rounded-xl p-4 text-xs font-mono text-left space-y-2">
+                <div className="flex justify-between text-ink-muted">
                   <span>File Format:</span>
-                  <span className="text-neutral-200">{item.name.split('.').pop()?.toUpperCase()} Document</span>
+                  <span className="text-ink-secondary">{item.name.split('.').pop()?.toUpperCase()} Document</span>
                 </div>
-                <div className="flex justify-between text-neutral-400">
+                <div className="flex justify-between text-ink-muted">
                   <span>Original Size:</span>
-                  <span className="text-neutral-200">{formatBytes(item.originalSize)}</span>
+                  <span className="text-ink-secondary">{formatBytes(item.originalSize)}</span>
                 </div>
-                <div className="flex justify-between text-neutral-400">
+                <div className="flex justify-between text-ink-muted">
                   <span>Final Size:</span>
                   <span className="text-emerald-400">{item.compressedSize ? formatBytes(item.compressedSize) : ''}</span>
                 </div>
-                <div className="flex justify-between text-neutral-400">
+                <div className="flex justify-between text-ink-muted">
                   <span>Space Saved:</span>
                   <span className="text-emerald-400 font-semibold">
                     {item.compressedSize ? formatBytes(item.originalSize - item.compressedSize) : ''} (-{item.savingsPercent}%)
@@ -300,7 +300,7 @@ export const ComparisonModal: React.FC<ComparisonModalProps> = ({ item, onClose 
         </div>
 
         {/* Footer info */}
-        <div className="px-6 py-3 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between text-xs text-neutral-500">
+        <div className="px-6 py-3 border-t border-border-subtle bg-surface-alt flex items-center justify-between text-xs text-ink-subtle">
           <span>Processed 100% in local browser memory</span>
           <span className="text-emerald-400 flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5" /> High Fidelity Preserved

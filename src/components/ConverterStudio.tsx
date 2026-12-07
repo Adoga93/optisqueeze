@@ -241,11 +241,11 @@ export const ConverterStudio: React.FC = () => {
   return (
     <div className="w-full space-y-6">
       {/* Tool Selector Bar */}
-      <div className="bg-neutral-900/60 border border-neutral-800 rounded-xl p-3 sm:p-4">
+      <div className="bg-surface/60 border border-border-subtle rounded-xl p-3 sm:p-4">
         <div className="flex items-center justify-between mb-3 px-1">
           <div>
-            <h2 className="text-sm font-semibold text-white">Universal Document & Media Converter</h2>
-            <p className="text-xs text-neutral-400 mt-0.5">
+            <h2 className="text-sm font-semibold text-ink">Universal Document & Media Converter</h2>
+            <p className="text-xs text-ink-muted mt-0.5">
               Convert across PDF, PowerPoint, Image formats (PNG/JPEG/WebP), Word DOCX, and Data
             </p>
           </div>
@@ -259,16 +259,16 @@ export const ConverterStudio: React.FC = () => {
             onClick={() => handleToolChange('pdf_to_ppt')}
             className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
               activeTool === 'pdf_to_ppt'
-                ? 'bg-neutral-800 border-amber-500/60 text-white shadow-sm'
-                : 'bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                ? 'bg-elevated border-amber-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <Presentation className="w-4 h-4 text-amber-400" />
-              <span className="text-[10px] text-neutral-500 font-mono">PDF→PPTX</span>
+              <span className="text-[10px] text-ink-subtle font-mono">PDF→PPTX</span>
             </div>
-            <span className="text-xs font-semibold block text-neutral-100">PDF to PowerPoint</span>
-            <span className="text-[11px] text-neutral-500 block mt-0.5">Slides per page</span>
+            <span className="text-xs font-semibold block text-ink">PDF to PowerPoint</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Slides per page</span>
           </button>
 
           {/* PDF to Images */}
@@ -277,16 +277,16 @@ export const ConverterStudio: React.FC = () => {
             onClick={() => handleToolChange('pdf_to_images')}
             className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
               activeTool === 'pdf_to_images'
-                ? 'bg-neutral-800 border-rose-500/60 text-white shadow-sm'
-                : 'bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                ? 'bg-elevated border-rose-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <FileText className="w-4 h-4 text-rose-400" />
-              <span className="text-[10px] text-neutral-500 font-mono">PDF→IMG</span>
+              <span className="text-[10px] text-ink-subtle font-mono">PDF→IMG</span>
             </div>
-            <span className="text-xs font-semibold block text-neutral-100">PDF to Images</span>
-            <span className="text-[11px] text-neutral-500 block mt-0.5">JPG / PNG gallery</span>
+            <span className="text-xs font-semibold block text-ink">PDF to Images</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">JPG / PNG gallery</span>
           </button>
 
           {/* Image Cross-Converter (PNG to JPEG, etc) */}
@@ -295,16 +295,16 @@ export const ConverterStudio: React.FC = () => {
             onClick={() => handleToolChange('image_format')}
             className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
               activeTool === 'image_format'
-                ? 'bg-neutral-800 border-emerald-500/60 text-white shadow-sm'
-                : 'bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                ? 'bg-elevated border-emerald-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <ImageIcon className="w-4 h-4 text-emerald-400" />
-              <span className="text-[10px] text-neutral-500 font-mono">PNG↔JPG</span>
+              <span className="text-[10px] text-ink-subtle font-mono">PNG↔JPG</span>
             </div>
-            <span className="text-xs font-semibold block text-neutral-100">PNG to JPEG / WebP</span>
-            <span className="text-[11px] text-neutral-500 block mt-0.5">Any image format</span>
+            <span className="text-xs font-semibold block text-ink">PNG to JPEG / WebP</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Any image format</span>
           </button>
 
           {/* Images to PDF */}
@@ -313,16 +313,16 @@ export const ConverterStudio: React.FC = () => {
             onClick={() => handleToolChange('images_to_pdf')}
             className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
               activeTool === 'images_to_pdf'
-                ? 'bg-neutral-800 border-blue-500/60 text-white shadow-sm'
-                : 'bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                ? 'bg-elevated border-blue-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <Files className="w-4 h-4 text-blue-400" />
-              <span className="text-[10px] text-neutral-500 font-mono">IMG→PDF</span>
+              <span className="text-[10px] text-ink-subtle font-mono">IMG→PDF</span>
             </div>
-            <span className="text-xs font-semibold block text-neutral-100">Images to PDF</span>
-            <span className="text-[11px] text-neutral-500 block mt-0.5">Multi-page document</span>
+            <span className="text-xs font-semibold block text-ink">Images to PDF</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Multi-page document</span>
           </button>
 
           {/* PDF to Word DOCX */}
@@ -331,16 +331,16 @@ export const ConverterStudio: React.FC = () => {
             onClick={() => handleToolChange('pdf_to_text_docx')}
             className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
               activeTool === 'pdf_to_text_docx'
-                ? 'bg-neutral-800 border-indigo-500/60 text-white shadow-sm'
-                : 'bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                ? 'bg-elevated border-indigo-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <FileSpreadsheet className="w-4 h-4 text-indigo-400" />
-              <span className="text-[10px] text-neutral-500 font-mono">PDF→DOCX</span>
+              <span className="text-[10px] text-ink-subtle font-mono">PDF→DOCX</span>
             </div>
-            <span className="text-xs font-semibold block text-neutral-100">PDF to Word (.docx)</span>
-            <span className="text-[11px] text-neutral-500 block mt-0.5">Editable document</span>
+            <span className="text-xs font-semibold block text-ink">PDF to Word (.docx)</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Editable document</span>
           </button>
 
           {/* PPTX to Images */}
@@ -349,27 +349,27 @@ export const ConverterStudio: React.FC = () => {
             onClick={() => handleToolChange('pptx_to_images')}
             className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
               activeTool === 'pptx_to_images'
-                ? 'bg-neutral-800 border-purple-500/60 text-white shadow-sm'
-                : 'bg-neutral-950 border-neutral-800/80 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                ? 'bg-elevated border-purple-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
             }`}
           >
             <div className="flex items-center justify-between mb-2">
               <FolderArchive className="w-4 h-4 text-purple-400" />
-              <span className="text-[10px] text-neutral-500 font-mono">PPTX→ZIP</span>
+              <span className="text-[10px] text-ink-subtle font-mono">PPTX→ZIP</span>
             </div>
-            <span className="text-xs font-semibold block text-neutral-100">Extract PPTX Media</span>
-            <span className="text-[11px] text-neutral-500 block mt-0.5">Slide assets zip</span>
+            <span className="text-xs font-semibold block text-ink">Extract PPTX Media</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Slide assets zip</span>
           </button>
         </div>
       </div>
 
       {/* Tool-specific Settings Bar */}
-      <div className="p-4 bg-neutral-900/40 border border-neutral-800 rounded-xl flex flex-wrap items-center justify-between gap-4 text-xs">
+      <div className="p-4 bg-surface/40 border border-border-subtle rounded-xl flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-4 flex-wrap">
           {activeTool === 'pdf_to_ppt' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-neutral-400">Slide Layout:</span>
+                <span className="text-ink-muted">Slide Layout:</span>
                 <select
                   value={pdfToPptOptions.slideLayout}
                   onChange={(e) =>
@@ -378,7 +378,7 @@ export const ConverterStudio: React.FC = () => {
                       slideLayout: e.target.value as any,
                     })
                   }
-                  className="bg-neutral-950 border border-neutral-800 rounded px-2.5 py-1 text-white text-xs"
+                  className="bg-surface-alt border border-border-subtle rounded px-2.5 py-1 text-ink text-xs"
                 >
                   <option value="widescreen">16:9 Widescreen (Modern Slides)</option>
                   <option value="standard">4:3 Standard (Classic)</option>
@@ -386,7 +386,7 @@ export const ConverterStudio: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-neutral-400">Render Resolution:</span>
+                <span className="text-ink-muted">Render Resolution:</span>
                 <select
                   value={pdfToPptOptions.scale}
                   onChange={(e) =>
@@ -395,7 +395,7 @@ export const ConverterStudio: React.FC = () => {
                       scale: parseFloat(e.target.value),
                     })
                   }
-                  className="bg-neutral-950 border border-neutral-800 rounded px-2.5 py-1 text-white text-xs"
+                  className="bg-surface-alt border border-border-subtle rounded px-2.5 py-1 text-ink text-xs"
                 >
                   <option value="1.5">Full HD (1080p equivalent)</option>
                   <option value="2.0">Ultra HD (High DPI Print)</option>
@@ -408,13 +408,13 @@ export const ConverterStudio: React.FC = () => {
           {activeTool === 'pdf_to_images' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-neutral-400">Output Format:</span>
-                <div className="flex items-center p-0.5 bg-neutral-950 rounded border border-neutral-800">
+                <span className="text-ink-muted">Output Format:</span>
+                <div className="flex items-center p-0.5 bg-surface-alt rounded border border-border-subtle">
                   <button
                     type="button"
                     onClick={() => setPdfToImgOptions({ ...pdfToImgOptions, format: 'jpeg' })}
                     className={`px-2.5 py-0.5 rounded text-xs transition-colors ${
-                      pdfToImgOptions.format === 'jpeg' ? 'bg-neutral-800 text-white font-medium' : 'text-neutral-400'
+                      pdfToImgOptions.format === 'jpeg' ? 'bg-elevated text-ink font-medium' : 'text-ink-muted'
                     }`}
                   >
                     JPEG (Small Size)
@@ -423,7 +423,7 @@ export const ConverterStudio: React.FC = () => {
                     type="button"
                     onClick={() => setPdfToImgOptions({ ...pdfToImgOptions, format: 'png' })}
                     className={`px-2.5 py-0.5 rounded text-xs transition-colors ${
-                      pdfToImgOptions.format === 'png' ? 'bg-neutral-800 text-white font-medium' : 'text-neutral-400'
+                      pdfToImgOptions.format === 'png' ? 'bg-elevated text-ink font-medium' : 'text-ink-muted'
                     }`}
                   >
                     PNG (Lossless)
@@ -432,7 +432,7 @@ export const ConverterStudio: React.FC = () => {
                     type="button"
                     onClick={() => setPdfToImgOptions({ ...pdfToImgOptions, format: 'webp' })}
                     className={`px-2.5 py-0.5 rounded text-xs transition-colors ${
-                      pdfToImgOptions.format === 'webp' ? 'bg-neutral-800 text-white font-medium' : 'text-neutral-400'
+                      pdfToImgOptions.format === 'webp' ? 'bg-elevated text-ink font-medium' : 'text-ink-muted'
                     }`}
                   >
                     WebP (Modern)
@@ -441,7 +441,7 @@ export const ConverterStudio: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-neutral-400">Resolution DPI:</span>
+                <span className="text-ink-muted">Resolution DPI:</span>
                 <select
                   value={pdfToImgOptions.scale}
                   onChange={(e) =>
@@ -450,7 +450,7 @@ export const ConverterStudio: React.FC = () => {
                       scale: parseFloat(e.target.value),
                     })
                   }
-                  className="bg-neutral-950 border border-neutral-800 rounded px-2.5 py-1 text-white text-xs"
+                  className="bg-surface-alt border border-border-subtle rounded px-2.5 py-1 text-ink text-xs"
                 >
                   <option value="1.0">Standard 96 DPI</option>
                   <option value="1.5">Crisp 150 DPI (Recommended)</option>
@@ -463,13 +463,13 @@ export const ConverterStudio: React.FC = () => {
           {activeTool === 'image_format' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-neutral-400">Convert Into:</span>
-                <div className="flex items-center p-0.5 bg-neutral-950 rounded border border-neutral-800">
+                <span className="text-ink-muted">Convert Into:</span>
+                <div className="flex items-center p-0.5 bg-surface-alt rounded border border-border-subtle">
                   <button
                     type="button"
                     onClick={() => setImageOptions({ ...imageOptions, targetFormat: 'jpeg' })}
                     className={`px-3 py-1 rounded text-xs transition-colors ${
-                      imageOptions.targetFormat === 'jpeg' ? 'bg-emerald-500 text-neutral-950 font-bold' : 'text-neutral-400'
+                      imageOptions.targetFormat === 'jpeg' ? 'bg-accent text-on-accent font-bold' : 'text-ink-muted'
                     }`}
                   >
                     JPEG / JPG
@@ -478,7 +478,7 @@ export const ConverterStudio: React.FC = () => {
                     type="button"
                     onClick={() => setImageOptions({ ...imageOptions, targetFormat: 'png' })}
                     className={`px-3 py-1 rounded text-xs transition-colors ${
-                      imageOptions.targetFormat === 'png' ? 'bg-emerald-500 text-neutral-950 font-bold' : 'text-neutral-400'
+                      imageOptions.targetFormat === 'png' ? 'bg-accent text-on-accent font-bold' : 'text-ink-muted'
                     }`}
                   >
                     PNG
@@ -487,7 +487,7 @@ export const ConverterStudio: React.FC = () => {
                     type="button"
                     onClick={() => setImageOptions({ ...imageOptions, targetFormat: 'webp' })}
                     className={`px-3 py-1 rounded text-xs transition-colors ${
-                      imageOptions.targetFormat === 'webp' ? 'bg-emerald-500 text-neutral-950 font-bold' : 'text-neutral-400'
+                      imageOptions.targetFormat === 'webp' ? 'bg-accent text-on-accent font-bold' : 'text-ink-muted'
                     }`}
                   >
                     WebP
@@ -497,17 +497,17 @@ export const ConverterStudio: React.FC = () => {
 
               {imageOptions.targetFormat === 'jpeg' && (
                 <div className="flex items-center gap-2">
-                  <span className="text-neutral-400">Background Fill:</span>
+                  <span className="text-ink-muted">Background Fill:</span>
                   <input
                     type="color"
                     value={imageOptions.backgroundColor}
                     onChange={(e) =>
                       setImageOptions({ ...imageOptions, backgroundColor: e.target.value })
                     }
-                    className="w-6 h-6 rounded cursor-pointer border border-neutral-700 bg-transparent"
+                    className="w-6 h-6 rounded cursor-pointer border border-border-strong bg-transparent"
                     title="Background color for transparent areas"
                   />
-                  <span className="text-neutral-500 font-mono text-[11px]">{imageOptions.backgroundColor}</span>
+                  <span className="text-ink-subtle font-mono text-[11px]">{imageOptions.backgroundColor}</span>
                 </div>
               )}
             </>
@@ -516,7 +516,7 @@ export const ConverterStudio: React.FC = () => {
           {activeTool === 'images_to_pdf' && (
             <>
               <div className="flex items-center gap-2">
-                <span className="text-neutral-400">Page Sizing:</span>
+                <span className="text-ink-muted">Page Sizing:</span>
                 <select
                   value={imgToPdfOptions.pageSize}
                   onChange={(e) =>
@@ -525,7 +525,7 @@ export const ConverterStudio: React.FC = () => {
                       pageSize: e.target.value as any,
                     })
                   }
-                  className="bg-neutral-950 border border-neutral-800 rounded px-2.5 py-1 text-white text-xs"
+                  className="bg-surface-alt border border-border-subtle rounded px-2.5 py-1 text-ink text-xs"
                 >
                   <option value="fit_image">Auto-fit to Image Dimensions</option>
                   <option value="a4">Standard A4 Document</option>
@@ -536,13 +536,13 @@ export const ConverterStudio: React.FC = () => {
           )}
 
           {activeTool === 'pdf_to_text_docx' && (
-            <span className="text-neutral-300">
+            <span className="text-ink-secondary">
               Extracts text layer, headers, and paragraphs into a clean, editable <strong>.docx</strong> file.
             </span>
           )}
 
           {activeTool === 'pptx_to_images' && (
-            <span className="text-neutral-300">
+            <span className="text-ink-secondary">
               Scans <strong>ppt/media/</strong> and unpacks all photos and vector assets into a downloadable gallery & ZIP.
             </span>
           )}
@@ -555,7 +555,7 @@ export const ConverterStudio: React.FC = () => {
               type="button"
               disabled={isConverting}
               onClick={() => loadSample('pdf')}
-              className="px-2.5 py-1 text-xs rounded bg-neutral-800 hover:bg-neutral-750 text-neutral-300 border border-neutral-700/60 transition-colors flex items-center gap-1.5"
+              className="px-2.5 py-1 text-xs rounded bg-elevated hover:bg-active text-ink-secondary border border-border-strong/60 transition-colors flex items-center gap-1.5"
             >
               <Sparkles className="w-3 h-3 text-rose-400" />
               Try Sample PDF
@@ -566,7 +566,7 @@ export const ConverterStudio: React.FC = () => {
               type="button"
               disabled={isConverting}
               onClick={() => loadSample('png')}
-              className="px-2.5 py-1 text-xs rounded bg-neutral-800 hover:bg-neutral-750 text-neutral-300 border border-neutral-700/60 transition-colors flex items-center gap-1.5"
+              className="px-2.5 py-1 text-xs rounded bg-elevated hover:bg-active text-ink-secondary border border-border-strong/60 transition-colors flex items-center gap-1.5"
             >
               <Sparkles className="w-3 h-3 text-emerald-400" />
               Try Sample PNG
@@ -577,7 +577,7 @@ export const ConverterStudio: React.FC = () => {
               type="button"
               disabled={isConverting}
               onClick={() => loadSample('pptx')}
-              className="px-2.5 py-1 text-xs rounded bg-neutral-800 hover:bg-neutral-750 text-neutral-300 border border-neutral-700/60 transition-colors flex items-center gap-1.5"
+              className="px-2.5 py-1 text-xs rounded bg-elevated hover:bg-active text-ink-secondary border border-border-strong/60 transition-colors flex items-center gap-1.5"
             >
               <Sparkles className="w-3 h-3 text-amber-400" />
               Try Sample PPTX
@@ -594,7 +594,7 @@ export const ConverterStudio: React.FC = () => {
         className={`border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all duration-200 group ${
           selectedFiles.length > 0
             ? 'border-emerald-500/60 bg-emerald-500/5'
-            : 'border-neutral-800 bg-neutral-900/40 hover:border-neutral-700 hover:bg-neutral-900/70'
+            : 'border-border-subtle bg-surface/40 hover:border-border-strong hover:bg-surface/70'
         }`}
       >
         <input
@@ -607,18 +607,18 @@ export const ConverterStudio: React.FC = () => {
         />
 
         <div className="max-w-md mx-auto flex flex-col items-center">
-          <div className="w-12 h-12 rounded-xl bg-neutral-800 border border-neutral-700/60 flex items-center justify-center text-neutral-300 group-hover:text-emerald-400 group-hover:scale-105 transition-all mb-3">
+          <div className="w-12 h-12 rounded-xl bg-elevated border border-border-strong/60 flex items-center justify-center text-ink-secondary group-hover:text-emerald-400 group-hover:scale-105 transition-all mb-3">
             <UploadCloud className="w-6 h-6" />
           </div>
 
           {selectedFiles.length > 0 ? (
             <div>
-              <span className="text-sm font-semibold text-white block mb-1">
+              <span className="text-sm font-semibold text-ink block mb-1">
                 {selectedFiles.length === 1
                   ? selectedFiles[0].name
                   : `${selectedFiles.length} files selected`}
               </span>
-              <span className="text-xs text-neutral-400 font-mono tabular-nums block mb-4">
+              <span className="text-xs text-ink-muted font-mono tabular-nums block mb-4">
                 Total size: {formatBytes(selectedFiles.reduce((acc, f) => acc + f.size, 0))}
               </span>
 
@@ -630,7 +630,7 @@ export const ConverterStudio: React.FC = () => {
                     e.stopPropagation();
                     executeConversion();
                   }}
-                  className="px-5 py-2 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm transition-colors flex items-center gap-2"
+                  className="px-5 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg shadow-sm transition-colors flex items-center gap-2"
                 >
                   {isConverting ? (
                     <>
@@ -652,7 +652,7 @@ export const ConverterStudio: React.FC = () => {
                     e.stopPropagation();
                     resetState();
                   }}
-                  className="px-3 py-2 text-xs font-medium text-neutral-400 hover:text-white rounded-lg transition-colors"
+                  className="px-3 py-2 text-xs font-medium text-ink-muted hover:text-ink rounded-lg transition-colors"
                 >
                   Change File
                 </button>
@@ -660,10 +660,10 @@ export const ConverterStudio: React.FC = () => {
             </div>
           ) : (
             <div>
-              <h3 className="text-base font-bold text-white mb-1">
+              <h3 className="text-base font-bold text-ink mb-1">
                 Select or drop file to convert
               </h3>
-              <p className="text-xs text-neutral-400 mb-4">
+              <p className="text-xs text-ink-muted mb-4">
                 {activeTool === 'pdf_to_ppt' && 'Drop any PDF to convert into an editable PowerPoint presentation deck (.pptx)'}
                 {activeTool === 'pdf_to_images' && 'Drop any PDF to render individual high-resolution PNG or JPG images for each page'}
                 {activeTool === 'image_format' && 'Convert PNG to JPEG (pg to jpeg), JPEG to PNG, or any image to modern WebP'}
@@ -674,7 +674,7 @@ export const ConverterStudio: React.FC = () => {
 
               <button
                 type="button"
-                className="px-4 py-2 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors"
+                className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg transition-colors"
               >
                 Browse File
               </button>
@@ -685,15 +685,15 @@ export const ConverterStudio: React.FC = () => {
 
       {/* Progress Bar */}
       {isConverting && (
-        <div className="p-4 bg-neutral-900 border border-neutral-800 rounded-xl space-y-2">
+        <div className="p-4 bg-surface border border-border-subtle rounded-xl space-y-2">
           <div className="flex justify-between items-center text-xs">
-            <span className="text-neutral-300 flex items-center gap-2">
+            <span className="text-ink-secondary flex items-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
               Rendering and assembling target format...
             </span>
             <span className="font-mono tabular-nums text-emerald-400">{progress}%</span>
           </div>
-          <div className="w-full h-2 bg-neutral-950 rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-surface-alt rounded-full overflow-hidden">
             <div
               className="h-full bg-emerald-400 transition-all duration-150"
               style={{ width: `${progress}%` }}
@@ -711,17 +711,17 @@ export const ConverterStudio: React.FC = () => {
 
       {/* Conversion Result Display */}
       {result && (
-        <div className="p-5 bg-neutral-900/80 border border-emerald-500/40 rounded-xl space-y-5 animate-in fade-in duration-200">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-neutral-800">
+        <div className="p-5 bg-surface/80 border border-emerald-500/40 rounded-xl space-y-5 animate-in fade-in duration-200">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white truncate max-w-sm sm:max-w-md">
+                <h3 className="text-sm font-bold text-ink truncate max-w-sm sm:max-w-md">
                   {result.filename}
                 </h3>
-                <span className="text-xs text-neutral-400">
+                <span className="text-xs text-ink-muted">
                   {result.notes} {result.blob && `· ${formatBytes(result.blob.size)}`}
                 </span>
               </div>
@@ -732,7 +732,7 @@ export const ConverterStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => downloadBlob(result.blob!, result.filename)}
-                  className="px-4 py-2 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg shadow-sm transition-colors flex items-center gap-1.5"
                 >
                   <Download className="w-4 h-4" />
                   Download Converted File
@@ -744,8 +744,8 @@ export const ConverterStudio: React.FC = () => {
           {/* Page Image Gallery (for PDF-to-Images or PPTX-to-Images) */}
           {result.pageImages && result.pageImages.length > 0 && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between text-xs text-neutral-400">
-                <span className="font-semibold text-neutral-200">
+              <div className="flex items-center justify-between text-xs text-ink-muted">
+                <span className="font-semibold text-ink-secondary">
                   Rendered Pages Gallery ({result.pageImages.length} pages)
                 </span>
                 <span>Download individual pages below or use main download button for complete ZIP</span>
@@ -755,14 +755,14 @@ export const ConverterStudio: React.FC = () => {
                 {result.pageImages.map((pImg) => (
                   <div
                     key={pImg.pageNumber}
-                    className="border border-neutral-800 bg-neutral-950 rounded-lg overflow-hidden group hover:border-neutral-700 transition-colors flex flex-col justify-between"
+                    className="border border-border-subtle bg-surface-alt rounded-lg overflow-hidden group hover:border-border-strong transition-colors flex flex-col justify-between"
                   >
-                    <div className="p-2 flex items-center justify-between text-[11px] text-neutral-400 border-b border-neutral-900 bg-neutral-900/50">
+                    <div className="p-2 flex items-center justify-between text-[11px] text-ink-muted border-b border-border-subtle bg-surface/50">
                       <span>Page {pImg.pageNumber}</span>
                       <span className="font-mono tabular-nums">{formatBytes(pImg.blob.size)}</span>
                     </div>
 
-                    <div className="p-2 flex items-center justify-center min-h-[120px] bg-neutral-900/30">
+                    <div className="p-2 flex items-center justify-center min-h-[120px] bg-surface/30">
                       <img
                         src={pImg.dataUrl}
                         alt={`Page ${pImg.pageNumber}`}
@@ -770,11 +770,11 @@ export const ConverterStudio: React.FC = () => {
                       />
                     </div>
 
-                    <div className="p-2 border-t border-neutral-900 bg-neutral-900/60 flex justify-end">
+                    <div className="p-2 border-t border-border-subtle bg-surface/60 flex justify-end">
                       <button
                         type="button"
                         onClick={() => downloadBlob(pImg.blob, pImg.filename)}
-                        className="px-2 py-1 text-[11px] font-medium text-neutral-200 hover:text-white bg-neutral-800 hover:bg-neutral-700 rounded transition-colors flex items-center gap-1"
+                        className="px-2 py-1 text-[11px] font-medium text-ink-secondary hover:text-ink bg-elevated hover:bg-active rounded transition-colors flex items-center gap-1"
                       >
                         <Download className="w-3 h-3 text-emerald-400" />
                         Save Page

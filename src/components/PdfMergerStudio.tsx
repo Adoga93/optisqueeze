@@ -481,27 +481,27 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
       />
 
       {/* Adobe-Style Header & Action Toolbar */}
-      <div className="bg-neutral-900/60 border border-neutral-800 rounded-xl p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-neutral-800/80">
+      <div className="bg-surface/60 border border-border-subtle rounded-xl p-4 sm:p-5 space-y-4">
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 pb-4 border-b border-border-subtle/80">
           <div>
-            <h2 className="text-base font-bold text-white tracking-tight">
+            <h2 className="text-base font-bold text-ink tracking-tight">
               Combine &amp; Organize PDFs
             </h2>
-            <p className="text-xs text-neutral-400 mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Drag to reorder documents or expand all pages to interleave, rotate, and delete individual pages — lossless vector quality.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* View Mode Toggle: Files vs Expanded Pages */}
-            <div className="flex items-center p-1 bg-neutral-950 rounded-lg border border-neutral-800 text-xs">
+            <div className="flex items-center p-1 bg-surface-alt rounded-lg border border-border-subtle text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode('files')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   viewMode === 'files'
-                    ? 'bg-neutral-800 text-white shadow-sm'
-                    : 'text-neutral-400 hover:text-neutral-200'
+                    ? 'bg-elevated text-ink shadow-sm'
+                    : 'text-ink-muted hover:text-ink-secondary'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5 text-emerald-400" />
@@ -512,8 +512,8 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 onClick={() => setViewMode('pages')}
                 className={`px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   viewMode === 'pages'
-                    ? 'bg-neutral-800 text-white shadow-sm'
-                    : 'text-neutral-400 hover:text-neutral-200'
+                    ? 'bg-elevated text-ink shadow-sm'
+                    : 'text-ink-muted hover:text-ink-secondary'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5 text-sky-400" />
@@ -525,7 +525,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
               type="button"
               disabled={isLoadingFiles || isMerging}
               onClick={() => triggerFilePickerAt(undefined)}
-              className="px-3.5 py-2 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap disabled:opacity-50"
+              className="px-3.5 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap disabled:opacity-50"
             >
               <Plus className="w-3.5 h-3.5" />
               Add PDF Files
@@ -541,30 +541,30 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 <button
                   type="button"
                   onClick={() => handleInsertBlankPage()}
-                  className="px-2.5 py-1.5 rounded-lg bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-lg bg-surface-alt hover:bg-elevated border border-border-subtle text-ink-secondary transition-colors flex items-center gap-1.5 whitespace-nowrap"
                 >
-                  <FilePlus2 className="w-3.5 h-3.5 text-neutral-400" />
+                  <FilePlus2 className="w-3.5 h-3.5 text-ink-muted" />
                   Insert Blank Page
                 </button>
                 <button
                   type="button"
                   onClick={handleSortFilesAZ}
-                  className="px-2.5 py-1.5 rounded-lg bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-lg bg-surface-alt hover:bg-elevated border border-border-subtle text-ink-secondary transition-colors flex items-center gap-1.5 whitespace-nowrap"
                 >
-                  <ArrowUpDown className="w-3.5 h-3.5 text-neutral-400" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-ink-muted" />
                   Sort A–Z
                 </button>
                 <button
                   type="button"
                   onClick={handleReverseOrder}
-                  className="px-2.5 py-1.5 rounded-lg bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition-colors whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-lg bg-surface-alt hover:bg-elevated border border-border-subtle text-ink-secondary transition-colors whitespace-nowrap"
                 >
                   Reverse Order
                 </button>
                 <button
                   type="button"
                   onClick={handleClearAll}
-                  className="px-2.5 py-1.5 rounded-lg bg-neutral-950 hover:bg-rose-500/10 border border-neutral-800 hover:border-rose-500/30 text-neutral-400 hover:text-rose-400 transition-colors flex items-center gap-1 whitespace-nowrap"
+                  className="px-2.5 py-1.5 rounded-lg bg-surface-alt hover:bg-rose-500/10 border border-border-subtle hover:border-rose-500/30 text-ink-muted hover:text-rose-400 transition-colors flex items-center gap-1 whitespace-nowrap"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Clear All
@@ -575,7 +575,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 type="button"
                 disabled={isLoadingFiles}
                 onClick={handleLoadSamples}
-                className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700/60 transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg bg-elevated hover:bg-active text-ink-secondary border border-border-strong/60 transition-colors flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                 Load 2 Sample PDFs to Test
@@ -586,7 +586,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
           {/* Output Name + Optimize toggle */}
           <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <div className="flex items-center gap-2 flex-1 md:flex-initial">
-              <label htmlFor="merged-filename" className="text-neutral-400 whitespace-nowrap">
+              <label htmlFor="merged-filename" className="text-ink-muted whitespace-nowrap">
                 Output Name:
               </label>
               <input
@@ -594,12 +594,12 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 type="text"
                 value={outputFilename}
                 onChange={(e) => setOutputFilename(e.target.value)}
-                className="w-48 px-2.5 py-1.5 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:border-emerald-500 focus:outline-none"
+                className="w-48 px-2.5 py-1.5 bg-surface-alt border border-border-subtle rounded-lg text-xs text-ink focus:border-emerald-500 focus:outline-none"
                 placeholder="Merged_Document.pdf"
               />
             </div>
 
-            <label className="flex items-center gap-1.5 text-neutral-300 cursor-pointer whitespace-nowrap">
+            <label className="flex items-center gap-1.5 text-ink-secondary cursor-pointer whitespace-nowrap">
               <input
                 type="checkbox"
                 checked={optimizeStreams}
@@ -617,7 +617,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
 
       {/* Loading Indicator */}
       {isLoadingFiles && (
-        <div className="p-4 bg-neutral-900 border border-neutral-800 rounded-xl flex items-center gap-3 text-xs text-neutral-300">
+        <div className="p-4 bg-surface border border-border-subtle rounded-xl flex items-center gap-3 text-xs text-ink-secondary">
           <Loader2 className="w-4 h-4 animate-spin text-emerald-400 shrink-0" />
           <span>{loadingLabel || 'Reading PDF pages...'}</span>
         </div>
@@ -627,7 +627,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
       {error && (
         <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300 flex items-center justify-between gap-3">
           <span>{error}</span>
-          <button onClick={() => setError(null)} className="text-rose-400 hover:text-white">
+          <button onClick={() => setError(null)} className="text-rose-400 hover:text-ink">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -640,7 +640,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             {insertNotice}
           </span>
-          <button onClick={() => setInsertNotice(null)} className="text-emerald-400 hover:text-white">
+          <button onClick={() => setInsertNotice(null)} className="text-emerald-400 hover:text-ink">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -659,23 +659,23 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
           className={`border-2 border-dashed rounded-2xl p-10 sm:p-14 text-center cursor-pointer transition-all duration-200 group ${
             isDropzoneActive
               ? 'border-emerald-400 bg-emerald-500/5 scale-[1.005]'
-              : 'border-neutral-800 bg-neutral-900/40 hover:border-neutral-700 hover:bg-neutral-900/70'
+              : 'border-border-subtle bg-surface/40 hover:border-border-strong hover:bg-surface/70'
           }`}
         >
           <div className="max-w-lg mx-auto flex flex-col items-center">
-            <div className="w-14 h-14 rounded-xl bg-neutral-800/80 border border-neutral-700/60 flex items-center justify-center text-neutral-300 group-hover:text-emerald-400 group-hover:border-emerald-500/40 group-hover:scale-105 transition-all mb-4">
+            <div className="w-14 h-14 rounded-xl bg-elevated/80 border border-border-strong/60 flex items-center justify-center text-ink-secondary group-hover:text-emerald-400 group-hover:border-emerald-500/40 group-hover:scale-105 transition-all mb-4">
               <UploadCloud className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-white mb-2">
+            <h3 className="text-lg font-bold text-ink mb-2">
               Drop multiple PDFs here to combine
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-400 mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-muted mb-6 leading-relaxed">
               Just like Adobe Acrobat: preview every page thumbnail, drag to reorder entire documents or individual pages, rotate sideways scans, remove unwanted pages, and combine into one crisp PDF.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
-                className="px-5 py-2.5 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm transition-colors"
+                className="px-5 py-2.5 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg shadow-sm transition-colors"
               >
                 Select PDF Files
               </button>
@@ -685,7 +685,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                   e.stopPropagation();
                   handleLoadSamples();
                 }}
-                className="px-4 py-2.5 text-xs font-medium text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700/60 rounded-lg transition-colors flex items-center gap-1.5"
+                className="px-4 py-2.5 text-xs font-medium text-ink-secondary bg-elevated hover:bg-active border border-border-strong/60 rounded-lg transition-colors flex items-center gap-1.5"
               >
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
                 Try With 2 Sample PDFs
@@ -710,13 +710,13 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
           className={`rounded-xl border p-4 sm:p-5 transition-colors ${
             isDropzoneActive
               ? 'border-emerald-400 bg-emerald-500/5'
-              : 'border-neutral-800 bg-neutral-950/60'
+              : 'border-border-subtle bg-surface-alt/60'
           }`}
         >
           {/* Context Metadata Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-neutral-800/80 text-xs text-neutral-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-border-subtle/80 text-xs text-ink-muted">
             <div className="flex items-center gap-2">
-              <span className="font-medium text-neutral-200">
+              <span className="font-medium text-ink-secondary">
                 {viewMode === 'files'
                   ? 'Document Order — Drag cards to rearrange PDFs or click Expand Pages'
                   : 'Page Organizer — Drag pages, or click + on any page to insert a new document right there'}
@@ -732,7 +732,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
               type="button"
               onClick={handleMerge}
               disabled={isMerging || pages.length === 0}
-              className="px-4 py-2 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm transition-colors flex items-center gap-2 disabled:opacity-50 whitespace-nowrap"
+              className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg shadow-sm transition-colors flex items-center gap-2 disabled:opacity-50 whitespace-nowrap"
             >
               {isMerging ? (
                 <>
@@ -766,20 +766,20 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                     onDragOver={(e) => onDragOverItem(e, idx)}
                     onDrop={(e) => onDropItem(e, idx)}
                     onDragEnd={onDragEndItem}
-                    className={`rounded-xl border bg-neutral-900/70 overflow-hidden flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
+                    className={`rounded-xl border bg-surface/70 overflow-hidden flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing ${
                       isOver
                         ? 'border-emerald-400 ring-2 ring-emerald-400/30 scale-[1.01]'
                         : dragIndex === idx
-                        ? 'opacity-50 border-neutral-700'
-                        : 'border-neutral-800 hover:border-neutral-700'
+                        ? 'opacity-50 border-border-strong'
+                        : 'border-border-subtle hover:border-border-strong'
                     }`}
                   >
                     <div className={`h-1 w-full ${barColor}`} />
 
                     {/* Top Card Header */}
-                    <div className="px-3 py-2 flex items-center justify-between text-[11px] text-neutral-400 border-b border-neutral-800/80">
-                      <span className="flex items-center gap-1 font-mono tabular-nums text-neutral-300">
-                        <GripVertical className="w-3.5 h-3.5 text-neutral-600" />
+                    <div className="px-3 py-2 flex items-center justify-between text-[11px] text-ink-muted border-b border-border-subtle/80">
+                      <span className="flex items-center gap-1 font-mono tabular-nums text-ink-secondary">
+                        <GripVertical className="w-3.5 h-3.5 text-ink-faint" />
                         #{idx + 1}
                       </span>
                       <span className="font-mono tabular-nums">
@@ -788,20 +788,20 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                     </div>
 
                     {/* Stacked Document Cover Thumbnail */}
-                    <div className="p-4 flex items-center justify-center bg-neutral-950/60 min-h-[190px] relative group">
+                    <div className="p-4 flex items-center justify-center bg-surface-alt/60 min-h-[190px] relative group">
                       <div className="relative">
                         {activeDocPages.length > 1 && (
-                          <div className="absolute -right-1.5 -bottom-1.5 w-full h-full rounded border border-neutral-700 bg-neutral-800/80" />
+                          <div className="absolute -right-1.5 -bottom-1.5 w-full h-full rounded border border-border-strong bg-elevated/80" />
                         )}
                         {src.coverThumbnail ? (
                           <img
                             src={src.coverThumbnail}
                             alt={src.name}
-                            className="relative max-h-[170px] w-auto object-contain rounded border border-neutral-700 shadow-md bg-white"
+                            className="relative max-h-[170px] w-auto object-contain rounded border border-border-strong shadow-md bg-white"
                           />
                         ) : (
-                          <div className="w-28 h-36 rounded bg-neutral-900 border border-neutral-800 flex items-center justify-center">
-                            <FileText className="w-8 h-8 text-neutral-600" />
+                          <div className="w-28 h-36 rounded bg-surface border border-border-subtle flex items-center justify-center">
+                            <FileText className="w-8 h-8 text-ink-faint" />
                           </div>
                         )}
                       </div>
@@ -809,15 +809,15 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                       <button
                         type="button"
                         onClick={() => setViewMode('pages')}
-                        className="absolute bottom-2 right-2 px-2.5 py-1 text-[11px] font-medium bg-neutral-900/95 hover:bg-neutral-800 text-neutral-100 border border-neutral-700 rounded shadow-sm transition-colors"
+                        className="absolute bottom-2 right-2 px-2.5 py-1 text-[11px] font-medium bg-surface/95 hover:bg-elevated text-ink border border-border-strong rounded shadow-sm transition-colors"
                       >
                         Expand Pages
                       </button>
                     </div>
 
                     {/* Filename & Controls */}
-                    <div className="p-3 border-t border-neutral-800/80 space-y-2.5">
-                      <p className="text-xs font-medium text-neutral-200 truncate" title={src.name}>
+                    <div className="p-3 border-t border-border-subtle/80 space-y-2.5">
+                      <p className="text-xs font-medium text-ink-secondary truncate" title={src.name}>
                         {src.name}
                       </p>
 
@@ -828,7 +828,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             disabled={idx === 0}
                             onClick={() => moveFile(idx, idx - 1)}
                             title="Move left"
-                            className="p-1.5 rounded bg-neutral-950 hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 transition-colors"
+                            className="p-1.5 rounded bg-surface-alt hover:bg-elevated text-ink-muted hover:text-ink disabled:opacity-30 transition-colors"
                           >
                             <ArrowLeft className="w-3.5 h-3.5" />
                           </button>
@@ -837,7 +837,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             disabled={idx === fileOrder.length - 1}
                             onClick={() => moveFile(idx, idx + 1)}
                             title="Move right"
-                            className="p-1.5 rounded bg-neutral-950 hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-30 transition-colors"
+                            className="p-1.5 rounded bg-surface-alt hover:bg-elevated text-ink-muted hover:text-ink disabled:opacity-30 transition-colors"
                           >
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
@@ -848,7 +848,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             type="button"
                             onClick={() => duplicateFile(docId)}
                             title="Duplicate document pages"
-                            className="p-1.5 rounded bg-neutral-950 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors"
+                            className="p-1.5 rounded bg-surface-alt hover:bg-elevated text-ink-muted hover:text-ink transition-colors"
                           >
                             <Copy className="w-3.5 h-3.5" />
                           </button>
@@ -856,7 +856,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             type="button"
                             onClick={() => removeFile(docId)}
                             title="Remove document"
-                            className="p-1.5 rounded bg-neutral-950 hover:bg-rose-500/15 text-neutral-400 hover:text-rose-400 transition-colors"
+                            className="p-1.5 rounded bg-surface-alt hover:bg-rose-500/15 text-ink-muted hover:text-rose-400 transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -871,7 +871,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
               <button
                 type="button"
                 onClick={() => triggerFilePickerAt(undefined)}
-                className="min-h-[260px] rounded-xl border-2 border-dashed border-neutral-800 hover:border-emerald-500/50 bg-neutral-900/20 hover:bg-emerald-500/5 flex flex-col items-center justify-center gap-2 text-neutral-400 hover:text-emerald-400 transition-all"
+                className="min-h-[260px] rounded-xl border-2 border-dashed border-border-subtle hover:border-emerald-500/50 bg-surface/20 hover:bg-emerald-500/5 flex flex-col items-center justify-center gap-2 text-ink-muted hover:text-emerald-400 transition-all"
               >
                 <Plus className="w-6 h-6" />
                 <span className="text-xs font-semibold">Add Another PDF</span>
@@ -886,11 +886,11 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 const barColor =
                   page.docColorIndex >= 0
                     ? DOC_ACCENT_BARS[page.docColorIndex % DOC_ACCENT_BARS.length]
-                    : 'bg-neutral-600';
+                    : 'bg-ink-faint';
                 const textColor =
                   page.docColorIndex >= 0
                     ? DOC_TEXT_COLORS[page.docColorIndex % DOC_TEXT_COLORS.length]
-                    : 'text-neutral-400';
+                    : 'text-ink-muted';
                 const isOver = dragOverIndex === idx && dragIndex !== idx;
                 const isExternalDropTarget = externalDropPageIdx === idx;
                 const isNewlyInserted = recentlyInsertedUids.has(page.uid);
@@ -921,7 +921,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                       }
                     }}
                     onDragEnd={onDragEndItem}
-                    className={`relative rounded-xl border bg-neutral-900/70 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing group ${
+                    className={`relative rounded-xl border bg-surface/70 flex flex-col justify-between transition-all cursor-grab active:cursor-grabbing group ${
                       isExternalDropTarget
                         ? 'border-sky-400 ring-2 ring-sky-400/40 scale-[1.02]'
                         : isOver
@@ -929,15 +929,15 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                         : isNewlyInserted
                         ? 'border-emerald-400 ring-2 ring-emerald-500/30'
                         : dragIndex === idx
-                        ? 'opacity-45 border-neutral-700'
-                        : 'border-neutral-800 hover:border-neutral-700'
+                        ? 'opacity-45 border-border-strong'
+                        : 'border-border-subtle hover:border-border-strong'
                     }`}
                   >
                     <div className={`h-1 w-full rounded-t-xl ${barColor}`} />
 
                     {/* Page Number & Source Indicator */}
-                    <div className="px-2.5 py-1.5 flex items-center justify-between text-[11px] border-b border-neutral-800/70 bg-neutral-950/40">
-                      <span className="font-mono font-semibold tabular-nums text-white">
+                    <div className="px-2.5 py-1.5 flex items-center justify-between text-[11px] border-b border-border-subtle/70 bg-surface-alt/40">
+                      <span className="font-mono font-semibold tabular-nums text-ink">
                         Page {idx + 1}
                       </span>
                       <span className={`font-mono text-[10px] ${textColor}`}>
@@ -948,7 +948,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                     {/* Page Thumbnail with Rotation & Hover Actions */}
                     <div
                       onClick={() => setZoomPage(page)}
-                      className="p-3 bg-neutral-950/60 flex items-center justify-center min-h-[160px] relative cursor-zoom-in overflow-hidden"
+                      className="p-3 bg-surface-alt/60 flex items-center justify-center min-h-[160px] relative cursor-zoom-in overflow-hidden"
                     >
                       <img
                         src={page.thumbnailUrl}
@@ -976,7 +976,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                           type="button"
                           onClick={() => setZoomPage(page)}
                           title="Zoom preview"
-                          className="p-1 rounded bg-neutral-900/90 hover:bg-neutral-800 text-neutral-200 border border-neutral-700"
+                          className="p-1 rounded bg-surface/90 hover:bg-elevated text-ink-secondary border border-border-strong"
                         >
                           <ZoomIn className="w-3 h-3" />
                         </button>
@@ -984,9 +984,9 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                     </div>
 
                     {/* Footer Source Caption + Actions */}
-                    <div className="p-2 border-t border-neutral-800/80 space-y-1.5 relative">
+                    <div className="p-2 border-t border-border-subtle/80 space-y-1.5 relative">
                       <p
-                        className="text-[11px] text-neutral-400 truncate"
+                        className="text-[11px] text-ink-muted truncate"
                         title={page.docName}
                       >
                         {page.docName}
@@ -999,7 +999,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             disabled={idx === 0}
                             onClick={() => movePage(idx, idx - 1)}
                             title="Move earlier"
-                            className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-25"
+                            className="p-1 rounded hover:bg-elevated text-ink-muted hover:text-ink disabled:opacity-25"
                           >
                             <ArrowLeft className="w-3 h-3" />
                           </button>
@@ -1008,7 +1008,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             disabled={idx === pages.length - 1}
                             onClick={() => movePage(idx, idx + 1)}
                             title="Move later"
-                            className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white disabled:opacity-25"
+                            className="p-1 rounded hover:bg-elevated text-ink-muted hover:text-ink disabled:opacity-25"
                           >
                             <ArrowRight className="w-3 h-3" />
                           </button>
@@ -1025,7 +1025,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             title={`Insert new PDF before or after Page ${idx + 1}`}
                             className={`p-1 rounded transition-colors ${
                               isInsertMenuOpen
-                                ? 'bg-emerald-500 text-neutral-950'
+                                ? 'bg-accent text-on-accent'
                                 : 'hover:bg-emerald-500/15 text-emerald-400 hover:text-emerald-300'
                             }`}
                           >
@@ -1035,7 +1035,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             type="button"
                             onClick={() => rotatePage(page.uid)}
                             title="Rotate 90° clockwise"
-                            className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-emerald-400"
+                            className="p-1 rounded hover:bg-elevated text-ink-muted hover:text-emerald-400"
                           >
                             <RotateCw className="w-3 h-3" />
                           </button>
@@ -1043,7 +1043,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             type="button"
                             onClick={() => duplicatePage(idx)}
                             title="Duplicate page"
-                            className="p-1 rounded hover:bg-neutral-800 text-neutral-400 hover:text-white"
+                            className="p-1 rounded hover:bg-elevated text-ink-muted hover:text-ink"
                           >
                             <Copy className="w-3 h-3" />
                           </button>
@@ -1051,7 +1051,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                             type="button"
                             onClick={() => removePage(page.uid)}
                             title="Delete page"
-                            className="p-1 rounded hover:bg-rose-500/15 text-neutral-400 hover:text-rose-400"
+                            className="p-1 rounded hover:bg-rose-500/15 text-ink-muted hover:text-rose-400"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
@@ -1062,15 +1062,15 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                       {isInsertMenuOpen && (
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute bottom-full right-1 mb-1.5 z-30 w-48 bg-neutral-900 border border-neutral-700 rounded-lg shadow-2xl py-1 text-xs"
+                          className="absolute bottom-full right-1 mb-1.5 z-30 w-48 bg-surface border border-border-strong rounded-lg shadow-2xl py-1 text-xs"
                         >
-                          <div className="px-2.5 py-1 text-[10px] font-semibold text-neutral-400 border-b border-neutral-800">
+                          <div className="px-2.5 py-1 text-[10px] font-semibold text-ink-muted border-b border-border-subtle">
                             Insert at Page {idx + 1}
                           </div>
                           <button
                             type="button"
                             onClick={() => triggerFilePickerAt(idx)}
-                            className="w-full px-2.5 py-1.5 text-left text-neutral-200 hover:bg-neutral-800 hover:text-emerald-400 flex items-center gap-2 transition-colors"
+                            className="w-full px-2.5 py-1.5 text-left text-ink-secondary hover:bg-elevated hover:text-emerald-400 flex items-center gap-2 transition-colors"
                           >
                             <Plus className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Insert PDF before Page {idx + 1}</span>
@@ -1078,7 +1078,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                           <button
                             type="button"
                             onClick={() => triggerFilePickerAt(idx + 1)}
-                            className="w-full px-2.5 py-1.5 text-left text-neutral-200 hover:bg-neutral-800 hover:text-emerald-400 flex items-center gap-2 transition-colors"
+                            className="w-full px-2.5 py-1.5 text-left text-ink-secondary hover:bg-elevated hover:text-emerald-400 flex items-center gap-2 transition-colors"
                           >
                             <Plus className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             <span>Insert PDF after Page {idx + 1}</span>
@@ -1086,9 +1086,9 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                           <button
                             type="button"
                             onClick={() => handleInsertBlankPage(idx + 1)}
-                            className="w-full px-2.5 py-1.5 text-left text-neutral-300 hover:bg-neutral-800 hover:text-white flex items-center gap-2 border-t border-neutral-800 mt-0.5 pt-1.5 transition-colors"
+                            className="w-full px-2.5 py-1.5 text-left text-ink-secondary hover:bg-elevated hover:text-ink flex items-center gap-2 border-t border-border-subtle mt-0.5 pt-1.5 transition-colors"
                           >
-                            <FilePlus2 className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                            <FilePlus2 className="w-3.5 h-3.5 text-ink-muted shrink-0" />
                             <span>Blank page after Page {idx + 1}</span>
                           </button>
                         </div>
@@ -1102,7 +1102,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
               <button
                 type="button"
                 onClick={() => triggerFilePickerAt(undefined)}
-                className="min-h-[220px] rounded-xl border-2 border-dashed border-neutral-800 hover:border-emerald-500/50 bg-neutral-900/20 hover:bg-emerald-500/5 flex flex-col items-center justify-center gap-2 text-neutral-400 hover:text-emerald-400 transition-all"
+                className="min-h-[220px] rounded-xl border-2 border-dashed border-border-subtle hover:border-emerald-500/50 bg-surface/20 hover:bg-emerald-500/5 flex flex-col items-center justify-center gap-2 text-ink-muted hover:text-emerald-400 transition-all"
               >
                 <Plus className="w-5 h-5" />
                 <span className="text-xs font-medium">Add PDF</span>
@@ -1114,14 +1114,14 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
 
       {/* Merged Result Banner */}
       {result && (
-        <div className="p-5 bg-neutral-900/80 border border-emerald-500/40 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="p-5 bg-surface/80 border border-emerald-500/40 rounded-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white">{result.filename}</h3>
-              <p className="text-xs text-neutral-400 mt-0.5 font-mono tabular-nums">
+              <h3 className="text-sm font-bold text-ink">{result.filename}</h3>
+              <p className="text-xs text-ink-muted mt-0.5 font-mono tabular-nums">
                 {result.totalPages} pages combined from {result.sourceDocCount} PDF
                 {result.sourceDocCount === 1 ? '' : 's'} · {formatBytes(result.sizeBytes)}
               </p>
@@ -1132,7 +1132,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
             <button
               type="button"
               onClick={() => setShowMergedPreview(true)}
-              className="px-3.5 py-2 text-xs font-medium text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700/60 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"
+              className="px-3.5 py-2 text-xs font-medium text-ink-secondary bg-elevated hover:bg-active border border-border-strong/60 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <Eye className="w-3.5 h-3.5 text-sky-400" />
               Preview PDF
@@ -1147,7 +1147,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                   });
                   onSendToCompressor(mergedFile);
                 }}
-                className="px-3.5 py-2 text-xs font-medium text-neutral-200 bg-neutral-800 hover:bg-neutral-700 border border-neutral-700/60 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                className="px-3.5 py-2 text-xs font-medium text-ink-secondary bg-elevated hover:bg-active border border-border-strong/60 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Minimize2 className="w-3.5 h-3.5 text-emerald-400" />
                 Send to Compressor
@@ -1157,7 +1157,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
             <button
               type="button"
               onClick={() => downloadBlob(result.blob, result.filename)}
-              className="px-4 py-2 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-sm transition-colors flex items-center gap-1.5 whitespace-nowrap"
+              className="px-4 py-2 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg shadow-sm transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <Download className="w-4 h-4" />
               Download Merged PDF
@@ -1176,10 +1176,10 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl"
+              className="bg-surface border border-border-subtle rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl"
             >
-              <div className="px-5 py-3.5 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-white truncate">
+              <div className="px-5 py-3.5 border-b border-border-subtle flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-semibold text-ink truncate">
                   {zoomIdx >= 0 ? `Page ${zoomIdx + 1} · ` : ''}
                   {zoomPage.docName} —{' '}
                   {zoomPage.isBlankPage ? 'Blank Page' : `Original Page ${zoomPage.sourcePageIndex + 1}`}
@@ -1193,7 +1193,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                           setZoomPage(null);
                           triggerFilePickerAt(zoomIdx);
                         }}
-                        className="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 flex items-center gap-1 whitespace-nowrap"
+                        className="px-2.5 py-1 rounded bg-elevated hover:bg-active text-ink-secondary flex items-center gap-1 whitespace-nowrap"
                       >
                         <FilePlus2 className="w-3.5 h-3.5 text-emerald-400" />
                         Insert Before
@@ -1204,7 +1204,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                           setZoomPage(null);
                           triggerFilePickerAt(zoomIdx + 1);
                         }}
-                        className="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 flex items-center gap-1 whitespace-nowrap"
+                        className="px-2.5 py-1 rounded bg-elevated hover:bg-active text-ink-secondary flex items-center gap-1 whitespace-nowrap"
                       >
                         <FilePlus2 className="w-3.5 h-3.5 text-emerald-400" />
                         Insert After
@@ -1219,7 +1219,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                         prev ? { ...prev, rotation: (prev.rotation + 90) % 360 } : null
                       );
                     }}
-                    className="px-2.5 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 flex items-center gap-1 whitespace-nowrap"
+                    className="px-2.5 py-1 rounded bg-elevated hover:bg-active text-ink-secondary flex items-center gap-1 whitespace-nowrap"
                   >
                     <RotateCw className="w-3.5 h-3.5 text-emerald-400" />
                     Rotate 90°
@@ -1227,13 +1227,13 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                   <button
                     type="button"
                     onClick={() => setZoomPage(null)}
-                    className="p-1 text-neutral-400 hover:text-white rounded"
+                    className="p-1 text-ink-muted hover:text-ink rounded"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
-              <div className="p-6 bg-neutral-950 flex items-center justify-center max-h-[75vh] overflow-auto">
+              <div className="p-6 bg-surface-alt flex items-center justify-center max-h-[75vh] overflow-auto">
                 <img
                   src={zoomPage.thumbnailUrl}
                   alt="Zoomed page preview"
@@ -1254,12 +1254,12 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-5xl w-full h-[86vh] flex flex-col overflow-hidden shadow-2xl"
+            className="bg-surface border border-border-subtle rounded-2xl max-w-5xl w-full h-[86vh] flex flex-col overflow-hidden shadow-2xl"
           >
-            <div className="px-5 py-3.5 border-b border-neutral-800 flex items-center justify-between gap-4">
+            <div className="px-5 py-3.5 border-b border-border-subtle flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <h3 className="text-sm font-bold text-white truncate">{result.filename}</h3>
-                <span className="text-xs text-neutral-400 font-mono tabular-nums">
+                <h3 className="text-sm font-bold text-ink truncate">{result.filename}</h3>
+                <span className="text-xs text-ink-muted font-mono tabular-nums">
                   {result.totalPages} pages · {formatBytes(result.sizeBytes)}
                 </span>
               </div>
@@ -1267,7 +1267,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 <button
                   type="button"
                   onClick={() => downloadBlob(result.blob, result.filename)}
-                  className="px-3.5 py-1.5 text-xs font-semibold text-neutral-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 text-xs font-semibold text-on-accent bg-accent hover:bg-accent-hover rounded-lg flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download
@@ -1275,7 +1275,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
                 <button
                   type="button"
                   onClick={() => setShowMergedPreview(false)}
-                  className="p-1.5 text-neutral-400 hover:text-white rounded-lg hover:bg-neutral-800"
+                  className="p-1.5 text-ink-muted hover:text-ink rounded-lg hover:bg-elevated"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1284,7 +1284,7 @@ export const PdfMergerStudio: React.FC<PdfMergerStudioProps> = ({ onSendToCompre
             <iframe
               src={result.previewUrl}
               title="Merged PDF Preview"
-              className="flex-1 w-full bg-neutral-950"
+              className="flex-1 w-full bg-surface-alt"
             />
           </div>
         </div>
