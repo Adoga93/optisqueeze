@@ -1,0 +1,6 @@
+{
+  "name": "OptiSqueeze - High-Efficiency Document & Media Compressor",
+  "description": "Compress PDF, PPTX, DOCX, images, and videos to the absolute minimum size with high fidelity, zero cloud upload, and instant side-by-side quality comparison.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
