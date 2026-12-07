@@ -1,14 +1,16 @@
 import React from 'react';
-import { ShieldCheck, Download, Trash2, Minimize2, Layers, RefreshCw, Sun, Moon } from 'lucide-react';
+import { ShieldCheck, Download, Trash2, Minimize2, Layers, RefreshCw, Sun, Moon, PenTool } from 'lucide-react';
+
+type WorkspaceMode = 'compress' | 'merge' | 'convert' | 'edit';
 
 interface HeaderProps {
   queueCount: number;
   completedCount: number;
   isCompressing: boolean;
-  activeMode: 'compress' | 'merge' | 'convert';
+  activeMode: WorkspaceMode;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
-  onSelectMode: (mode: 'compress' | 'merge' | 'convert') => void;
+  onSelectMode: (mode: WorkspaceMode) => void;
   onDownloadAllZip: () => void;
   onClearQueue: () => void;
   onOpenGuide: () => void;
@@ -92,6 +94,19 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <RefreshCw className="w-3.5 h-3.5 text-sky-accent" />
             Convert
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectMode('edit')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              activeMode === 'edit'
+                ? 'bg-active text-ink shadow-sm border border-border-active'
+                : 'text-ink-muted hover:text-ink'
+            }`}
+          >
+            <PenTool className="w-3.5 h-3.5 text-violet-accent" />
+            Edit PDF
           </button>
         </nav>
 
@@ -195,6 +210,18 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <RefreshCw className="w-3.5 h-3.5 text-sky-accent" />
           Convert
+        </button>
+        <button
+          type="button"
+          onClick={() => onSelectMode('edit')}
+          className={`flex-1 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 ${
+            activeMode === 'edit'
+              ? 'bg-active text-ink shadow-xs border border-border-active'
+              : 'text-ink-muted'
+          }`}
+        >
+          <PenTool className="w-3.5 h-3.5 text-violet-accent" />
+          Edit PDF
         </button>
       </div>
     </header>

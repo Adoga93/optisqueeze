@@ -32,6 +32,10 @@ import {
   convertPdfToDocx,
 } from '../lib/converters/pdfConverter';
 import {
+  convertPptxToPdf,
+  convertDocxToPdf,
+} from '../lib/converters/officeToPdfConverter';
+import {
   convertImageFormat,
   convertImagesToPdf,
 } from '../lib/converters/imageConverter';
@@ -169,6 +173,16 @@ export const ConverterStudio: React.FC = () => {
           break;
         }
 
+        case 'pptx_to_pdf': {
+          res = await convertPptxToPdf(selectedFiles[0], setProgress);
+          break;
+        }
+
+        case 'docx_to_pdf': {
+          res = await convertDocxToPdf(selectedFiles[0], setProgress);
+          break;
+        }
+
         case 'data_convert': {
           const isJson = selectedFiles[0].name.toLowerCase().endsWith('.json');
           res = await convertDataFormat(selectedFiles[0], isJson ? 'csv' : 'json');
@@ -228,7 +242,10 @@ export const ConverterStudio: React.FC = () => {
       case 'images_to_pdf':
         return '.png,.jpg,.jpeg,.webp,.avif,.bmp';
       case 'pptx_to_images':
+      case 'pptx_to_pdf':
         return '.pptx,.ppt';
+      case 'docx_to_pdf':
+        return '.docx,.doc';
       case 'data_convert':
         return '.json,.csv';
       case 'video_convert':
@@ -252,7 +269,7 @@ export const ConverterStudio: React.FC = () => {
         </div>
 
         {/* Segmented Tool Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {/* PDF to PPT */}
           <button
             type="button"
@@ -359,6 +376,42 @@ export const ConverterStudio: React.FC = () => {
             </div>
             <span className="text-xs font-semibold block text-ink">Extract PPTX Media</span>
             <span className="text-[11px] text-ink-subtle block mt-0.5">Slide assets zip</span>
+          </button>
+
+          {/* PPTX to PDF */}
+          <button
+            type="button"
+            onClick={() => handleToolChange('pptx_to_pdf')}
+            className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
+              activeTool === 'pptx_to_pdf'
+                ? 'bg-elevated border-orange-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-2">
+              <Presentation className="w-4 h-4 text-orange-400" />
+              <span className="text-[10px] text-ink-subtle font-mono">PPTX→PDF</span>
+            </div>
+            <span className="text-xs font-semibold block text-ink">PowerPoint to PDF</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Slides &amp; images to PDF</span>
+          </button>
+
+          {/* DOCX to PDF */}
+          <button
+            type="button"
+            onClick={() => handleToolChange('docx_to_pdf')}
+            className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
+              activeTool === 'docx_to_pdf'
+                ? 'bg-elevated border-cyan-500/60 text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-2">
+              <FileText className="w-4 h-4 text-cyan-400" />
+              <span className="text-[10px] text-ink-subtle font-mono">DOCX→PDF</span>
+            </div>
+            <span className="text-xs font-semibold block text-ink">Word to PDF</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Document to A4 PDF</span>
           </button>
         </div>
       </div>

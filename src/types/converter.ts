@@ -5,6 +5,8 @@ export type ConversionCategory =
   | 'image_format'
   | 'pdf_to_text_docx'
   | 'pptx_to_images'
+  | 'pptx_to_pdf'
+  | 'docx_to_pdf'
   | 'video_convert'
   | 'data_convert';
 
