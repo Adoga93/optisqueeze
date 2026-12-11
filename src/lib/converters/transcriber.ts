@@ -99,7 +99,7 @@ export async function transcribeWithCloudAI(
   onProgress?.({ stage: 'Extracting audio track...', percent: 10 });
   const { pcm, durationSec } = await decodeAudioTo16kMono(file);
 
-  const CHUNK_SECONDS = 90;
+  const CHUNK_SECONDS = 30;
   const chunkSamples = CHUNK_SECONDS * 16000;
   const totalChunks = Math.max(1, Math.ceil(pcm.length / chunkSamples));
 
@@ -117,27 +117,44 @@ export async function transcribeWithCloudAI(
         totalChunks > 1
           ? `Transcribing with Cloud AI (part ${c + 1}/${totalChunks})...`
           : 'Transcribing with Cloud AI...',
-      percent: 20 + Math.round((c / totalChunks) * 70),
+      percent: 15 + Math.round((c / totalChunks) * 80),
     });
 
-    const response = await fetch('/api/transcribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'audio/wav' },
-      body: wavBuffer,
-    });
+    let response: Response | null = null;
+    let lastErrText = '';
+    for (let attempt = 0; attempt < 3; attempt++) {
+      response = await fetch('/api/transcribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'audio/wav' },
+        body: wavBuffer,
+      });
+
+      if (response.ok) break;
+      lastErrText = await response.text().catch(() => '');
+      if (response.status >= 500 && attempt < 2) {
+        await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+        continue;
+      }
+      break;
+    }
+
+    if (!response || !response.ok) {
+      let parsedErr = '';
+      try {
+        parsedErr = (JSON.parse(lastErrText) as { error?: string }).error || '';
+      } catch {
+        parsedErr = lastErrText.slice(0, 140);
+      }
+      throw new Error(
+        parsedErr ||
+          `Cloud AI transcription failed (HTTP ${response?.status ?? 'network'}). Try "On Your Device" mode.`
+      );
+    }
 
     const data = (await response.json().catch(() => ({}))) as {
       text?: string;
       words?: Array<{ word: string; start: number; end: number }>;
-      error?: string;
     };
-
-    if (!response.ok) {
-      throw new Error(
-        data.error ||
-          `Cloud AI transcription failed (HTTP ${response.status}). Try "On Your Device" mode.`
-      );
-    }
 
     const chunkText = (data.text || '').trim();
     if (chunkText) {
@@ -215,30 +232,63 @@ export async function transcribeOnDevice(
     cachedPipelineModel = modelId;
   }
 
-  onProgress?.({ stage: 'Transcribing on your device...', percent: 65 });
-  const output = (await cachedPipelineInstance(pcm, {
-    chunk_length_s: 30,
-    stride_length_s: 5,
-    return_timestamps: true,
-    ...(language && language !== 'auto' ? { language } : {}),
-  })) as {
-    text?: string;
-    chunks?: Array<{ text: string; timestamp: [number | null, number | null] }>;
-  };
+  const CHUNK_SECONDS = 30;
+  const chunkSamples = CHUNK_SECONDS * 16000;
+  const totalChunks = Math.max(1, Math.ceil(pcm.length / chunkSamples));
+  const texts: string[] = [];
+  const segments: TranscriptSegment[] = [];
 
-  const segments: TranscriptSegment[] = (output.chunks || []).map((ch, idx, arr) => {
-    const start = ch.timestamp?.[0] ?? idx * 5;
-    const end = ch.timestamp?.[1] ?? arr[idx + 1]?.timestamp?.[0] ?? Math.min(durationSec, start + 5);
-    return {
-      start,
-      end,
-      text: ch.text.trim(),
+  for (let c = 0; c < totalChunks; c++) {
+    const startSample = c * chunkSamples;
+    const endSample = Math.min(pcm.length, startSample + chunkSamples);
+    const slice = pcm.subarray(startSample, endSample);
+
+    onProgress?.({
+      stage:
+        totalChunks > 1
+          ? `Transcribing on your device (part ${c + 1}/${totalChunks})...`
+          : 'Transcribing on your device...',
+      percent: 60 + Math.round((c / totalChunks) * 38),
+    });
+
+    const output = (await cachedPipelineInstance(slice, {
+      return_timestamps: true,
+      ...(language && language !== 'auto' ? { language } : {}),
+    })) as {
+      text?: string;
+      chunks?: Array<{ text: string; timestamp: [number | null, number | null] }>;
     };
-  });
+
+    const offsetSec = c * CHUNK_SECONDS;
+    if (output.chunks && output.chunks.length > 0) {
+      for (let idx = 0; idx < output.chunks.length; idx++) {
+        const ch = output.chunks[idx];
+        const t = ch.text.trim();
+        if (!t) continue;
+        const s = offsetSec + (ch.timestamp?.[0] ?? idx * 5);
+        const e =
+          offsetSec +
+          (ch.timestamp?.[1] ??
+            output.chunks[idx + 1]?.timestamp?.[0] ??
+            Math.min(CHUNK_SECONDS, (ch.timestamp?.[0] ?? idx * 5) + 5));
+        segments.push({ start: s, end: e, text: t });
+      }
+    } else if (output.text?.trim()) {
+      segments.push({
+        start: offsetSec,
+        end: offsetSec + (endSample - startSample) / 16000,
+        text: output.text.trim(),
+      });
+    }
+
+    if (output.text?.trim()) {
+      texts.push(output.text.trim());
+    }
+  }
 
   onProgress?.({ stage: 'Done', percent: 100 });
   return {
-    text: (output.text || segments.map((s) => s.text).join(' ')).trim(),
+    text: (texts.join(' ') || segments.map((s) => s.text).join(' ')).trim(),
     segments,
     mode: 'local',
     durationSec,
