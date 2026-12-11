@@ -1,7 +1,7 @@
 import React from 'react';
-import { ShieldCheck, Download, Trash2, Minimize2, Layers, RefreshCw, Sun, Moon, PenTool } from 'lucide-react';
+import { ShieldCheck, Download, Trash2, Minimize2, Layers, RefreshCw, Sun, Moon, PenTool, Mic } from 'lucide-react';
 
-type WorkspaceMode = 'compress' | 'merge' | 'convert' | 'edit';
+type WorkspaceMode = 'compress' | 'merge' | 'convert' | 'edit' | 'transcribe';
 
 interface HeaderProps {
   queueCount: number;
@@ -107,6 +107,19 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <PenTool className="w-3.5 h-3.5 text-violet-accent" />
             Edit PDF
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectMode('transcribe')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              activeMode === 'transcribe'
+                ? 'bg-active text-ink shadow-sm border border-border-active'
+                : 'text-ink-muted hover:text-ink'
+            }`}
+          >
+            <Mic className="w-3.5 h-3.5 text-red-accent" />
+            Transcribe
           </button>
         </nav>
 
@@ -222,6 +235,18 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <PenTool className="w-3.5 h-3.5 text-violet-accent" />
           Edit PDF
+        </button>
+        <button
+          type="button"
+          onClick={() => onSelectMode('transcribe')}
+          className={`flex-1 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 ${
+            activeMode === 'transcribe'
+              ? 'bg-active text-ink shadow-xs border border-border-active'
+              : 'text-ink-muted'
+          }`}
+        >
+          <Mic className="w-3.5 h-3.5 text-red-accent" />
+          Transcribe
         </button>
       </div>
     </header>
