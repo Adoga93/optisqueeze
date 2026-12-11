@@ -14,7 +14,6 @@ import { BatchQueue } from './components/BatchQueue';
 import { ConverterStudio } from './components/ConverterStudio';
 import { PdfMergerStudio } from './components/PdfMergerStudio';
 import { PdfEditorStudio } from './components/PdfEditorStudio';
-import { TranscribeStudio } from './components/TranscribeStudio';
 import { ComparisonModal } from './components/ComparisonModal';
 import { CompressionGuideModal, PrivacyModal } from './components/Modals';
 import { ShieldCheck, Info } from 'lucide-react';
@@ -27,7 +26,7 @@ export default function App() {
       return 'light';
     }
   });
-  const [workspaceTab, setWorkspaceTab] = useState<'compress' | 'merge' | 'convert' | 'edit' | 'transcribe'>('compress');
+  const [workspaceTab, setWorkspaceTab] = useState<'compress' | 'merge' | 'convert' | 'edit'>('compress');
   const [items, setItems] = useState<FileItem[]>([]);
   const [options, setOptions] = useState<CompressionOptions>(DEFAULT_COMPRESSION_OPTIONS);
   const [isCompressing, setIsCompressing] = useState<boolean>(false);
@@ -301,15 +300,13 @@ export default function App() {
           />
         ) : workspaceTab === 'convert' ? (
           <ConverterStudio />
-        ) : workspaceTab === 'edit' ? (
+        ) : (
           <PdfEditorStudio
             onSendToCompressor={(editedFile) => {
               handleFilesAdded([editedFile]);
               setWorkspaceTab('compress');
             }}
           />
-        ) : (
-          <TranscribeStudio />
         )}
       </main>
 
