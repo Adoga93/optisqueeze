@@ -182,7 +182,7 @@ export async function transcribeOnDevice(
   env.allowLocalModels = false;
   if (env.backends?.onnx?.wasm) {
     env.backends.onnx.wasm.wasmPaths =
-      'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/';
+      'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0/dist/';
   }
 
   if (!cachedPipelineInstance || cachedPipelineModel !== modelId) {
