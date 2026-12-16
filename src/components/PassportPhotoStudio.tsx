@@ -76,6 +76,21 @@ export const PassportPhotoStudio: React.FC = () => {
     }
   }, [sourceImage, preset, transform]);
 
+  // Prevent mobile pull-to-refresh / page scroll when dragging the photo on touchscreens
+  useEffect(() => {
+    const canvas = previewCanvasRef.current;
+    if (!canvas) return;
+    const preventTouch = (e: TouchEvent) => {
+      e.preventDefault();
+    };
+    canvas.addEventListener('touchstart', preventTouch, { passive: false });
+    canvas.addEventListener('touchmove', preventTouch, { passive: false });
+    return () => {
+      canvas.removeEventListener('touchstart', preventTouch);
+      canvas.removeEventListener('touchmove', preventTouch);
+    };
+  }, [sourceImage]);
+
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     dragRef.current = {
       startX: e.clientX,
@@ -224,15 +239,17 @@ export const PassportPhotoStudio: React.FC = () => {
               </label>
             </div>
 
-            <div className="relative rounded-xl overflow-hidden border border-border-strong shadow-md bg-white select-none">
+            <div className="relative rounded-xl overflow-hidden border border-border-strong shadow-md bg-white select-none overscroll-none">
               <canvas
                 ref={previewCanvasRef}
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
                 style={{
                   width: preset.widthPx === preset.heightPx ? 300 : 270,
                   height: preset.widthPx === preset.heightPx ? 300 : 360,
+                  touchAction: 'none',
                 }}
                 className="block cursor-grab active:cursor-grabbing touch-none"
               />

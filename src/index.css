@@ -81,6 +81,11 @@
 }
 
 @layer base {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+
   body {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
