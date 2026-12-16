@@ -16,7 +16,7 @@ import {
   PASSPORT_PRESETS,
   PassportPresetId,
   CropTransform,
-  renderPassportToCanvas,
+  drawPassportToCanvas,
   exportPassportJpeg,
   exportPassportSheetPdf,
 } from '../lib/converters/passportPhoto';
@@ -26,7 +26,7 @@ export const PassportPhotoStudio: React.FC = () => {
   const [presetId, setPresetId] = useState<PassportPresetId>('ng_digital');
   const preset = PASSPORT_PRESETS.find((p) => p.id === presetId) || PASSPORT_PRESETS[0];
 
-  const [sourceImage, setSourceImage] = useState<HTMLImageElement | null>(null);
+  const [sourceImage, setSourceImage] = useState<HTMLCanvasElement | null>(null);
   const [sourceName, setSourceName] = useState<string>('');
   const [transform, setTransform] = useState<CropTransform>({
     zoom: 1.1,
@@ -52,7 +52,17 @@ export const PassportPhotoStudio: React.FC = () => {
     const img = new Image();
     img.onload = () => {
       URL.revokeObjectURL(url);
-      setSourceImage(img);
+      // Downscale giant 12MP-48MP phone photos once to max 1600px so mobile dragging never runs out of memory
+      const maxDim = 1600;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const workCanvas = document.createElement('canvas');
+      workCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      workCanvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const wCtx = workCanvas.getContext('2d');
+      if (wCtx) {
+        wCtx.drawImage(img, 0, 0, workCanvas.width, workCanvas.height);
+      }
+      setSourceImage(workCanvas);
       setSourceName(file.name);
       setTransform({ zoom: 1.08, offsetX: 0, offsetY: 0, brightness: 100 });
     };
@@ -63,17 +73,10 @@ export const PassportPhotoStudio: React.FC = () => {
     img.src = url;
   };
 
-  // Re-render live preview whenever image, preset, or transform changes
+  // Re-render live preview directly onto target canvas (zero allocation during drag)
   useEffect(() => {
     if (!sourceImage || !previewCanvasRef.current) return;
-    const rendered = renderPassportToCanvas(sourceImage, preset, transform);
-    const target = previewCanvasRef.current;
-    target.width = rendered.width;
-    target.height = rendered.height;
-    const ctx = target.getContext('2d');
-    if (ctx) {
-      ctx.drawImage(rendered, 0, 0);
-    }
+    drawPassportToCanvas(previewCanvasRef.current, sourceImage, preset, transform);
   }, [sourceImage, preset, transform]);
 
   // Prevent mobile pull-to-refresh / page scroll when dragging the photo on touchscreens

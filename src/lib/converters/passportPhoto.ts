@@ -54,34 +54,36 @@ export interface CropTransform {
 }
 
 /**
- * Renders the user's photo onto an exact-dimension canvas using cover-fit + zoom/pan + brightness.
+ * Draws the user's photo onto an existing target canvas (zero allocation during drag).
  */
-export function renderPassportToCanvas(
-  img: HTMLImageElement,
+export function drawPassportToCanvas(
+  targetCanvas: HTMLCanvasElement,
+  img: HTMLImageElement | HTMLCanvasElement,
   preset: PassportPreset,
   transform: CropTransform
-): HTMLCanvasElement {
-  const canvas = document.createElement('canvas');
-  canvas.width = preset.widthPx;
-  canvas.height = preset.heightPx;
-  const ctx = canvas.getContext('2d');
+): void {
+  if (targetCanvas.width !== preset.widthPx || targetCanvas.height !== preset.heightPx) {
+    targetCanvas.width = preset.widthPx;
+    targetCanvas.height = preset.heightPx;
+  }
+  const ctx = targetCanvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable.');
+
+  const srcW = img instanceof HTMLImageElement ? img.naturalWidth : img.width;
+  const srcH = img instanceof HTMLImageElement ? img.naturalHeight : img.height;
 
   // Plain white background behind image
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, targetCanvas.width, targetCanvas.height);
 
   // Base cover scale so the image fills the frame at zoom = 1
-  const baseScale = Math.max(
-    canvas.width / img.naturalWidth,
-    canvas.height / img.naturalHeight
-  );
+  const baseScale = Math.max(targetCanvas.width / srcW, targetCanvas.height / srcH);
   const scale = baseScale * transform.zoom;
-  const drawW = img.naturalWidth * scale;
-  const drawH = img.naturalHeight * scale;
+  const drawW = srcW * scale;
+  const drawH = srcH * scale;
 
-  const centerX = canvas.width / 2 + transform.offsetX * (canvas.width * 0.5);
-  const centerY = canvas.height / 2 + transform.offsetY * (canvas.height * 0.5);
+  const centerX = targetCanvas.width / 2 + transform.offsetX * (targetCanvas.width * 0.5);
+  const centerY = targetCanvas.height / 2 + transform.offsetY * (targetCanvas.height * 0.5);
 
   ctx.save();
   if (transform.brightness !== 100) {
@@ -89,7 +91,18 @@ export function renderPassportToCanvas(
   }
   ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
   ctx.restore();
+}
 
+/**
+ * Renders the user's photo onto a fresh exact-dimension canvas for export.
+ */
+export function renderPassportToCanvas(
+  img: HTMLImageElement | HTMLCanvasElement,
+  preset: PassportPreset,
+  transform: CropTransform
+): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  drawPassportToCanvas(canvas, img, preset, transform);
   return canvas;
 }
 
@@ -97,7 +110,7 @@ export function renderPassportToCanvas(
  * Exports a JPEG guaranteed to be strictly under preset.maxBytes (2 MB).
  */
 export async function exportPassportJpeg(
-  img: HTMLImageElement,
+  img: HTMLImageElement | HTMLCanvasElement,
   preset: PassportPreset,
   transform: CropTransform
 ): Promise<{ blob: Blob; filename: string }> {
@@ -126,7 +139,7 @@ export async function exportPassportJpeg(
  * Generates an A4 printable PDF sheet with 1, 4, or 8 exact-mm passport photos and cut guides.
  */
 export async function exportPassportSheetPdf(
-  img: HTMLImageElement,
+  img: HTMLImageElement | HTMLCanvasElement,
   preset: PassportPreset,
   transform: CropTransform,
   copies: 1 | 4 | 8 = 8
