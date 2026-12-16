@@ -35,6 +35,7 @@ export const PassportPhotoStudio: React.FC = () => {
     brightness: 100,
   });
   const [showGuide, setShowGuide] = useState<boolean>(true);
+  const [sheetCopies, setSheetCopies] = useState<1 | 4 | 8>(8);
   const [lastExportInfo, setLastExportInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -123,11 +124,12 @@ export const PassportPhotoStudio: React.FC = () => {
       const { blob, filename, count } = await exportPassportSheetPdf(
         sourceImage,
         preset,
-        transform
+        transform,
+        sheetCopies
       );
       downloadBlob(blob, filename);
       setLastExportInfo(
-        `Downloaded printable A4 sheet (${count} photos at ${preset.printWidthMm} × ${preset.printHeightMm} mm · ${formatBytes(blob.size)})`
+        `Downloaded printable A4 sheet (${count} ${count === 1 ? 'copy' : 'copies'} at ${preset.printWidthMm} × ${preset.printHeightMm} mm · ${formatBytes(blob.size)})`
       );
       confetti({ particleCount: 45, spread: 65, origin: { y: 0.75 } });
     } catch (err) {
@@ -341,14 +343,26 @@ export const PassportPhotoStudio: React.FC = () => {
                 Download Passport JPEG ({preset.widthPx} × {preset.heightPx} px)
               </button>
 
-              <button
-                type="button"
-                onClick={handleDownloadSheetPdf}
-                className="w-full py-2.5 px-4 text-xs font-medium bg-elevated hover:bg-active border border-border-subtle text-ink rounded-xl flex items-center justify-center gap-2"
-              >
-                <Printer className="w-4 h-4 text-sky-accent" />
-                Download Printable A4 Sheet ({preset.printWidthMm} × {preset.printHeightMm} mm)
-              </button>
+              <div className="flex gap-2">
+                <select
+                  value={sheetCopies}
+                  onChange={(e) => setSheetCopies(Number(e.target.value) as 1 | 4 | 8)}
+                  className="px-2.5 py-2.5 text-xs font-medium bg-surface-alt border border-border-subtle text-ink rounded-xl shrink-0"
+                  title="Copies on printable PDF"
+                >
+                  <option value={1}>1 copy</option>
+                  <option value={4}>4 copies</option>
+                  <option value={8}>8 copies</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={handleDownloadSheetPdf}
+                  className="flex-1 py-2.5 px-4 text-xs font-medium bg-elevated hover:bg-active border border-border-subtle text-ink rounded-xl flex items-center justify-center gap-2"
+                >
+                  <Printer className="w-4 h-4 text-sky-accent" />
+                  Printable A4 PDF ({preset.printWidthMm} × {preset.printHeightMm} mm)
+                </button>
+              </div>
 
               <div className="flex items-center justify-between pt-2 text-xs">
                 <button

@@ -123,12 +123,13 @@ export async function exportPassportJpeg(
 }
 
 /**
- * Generates an A4 printable PDF sheet with multiple exact-mm passport photos and cut guides.
+ * Generates an A4 printable PDF sheet with 1, 4, or 8 exact-mm passport photos and cut guides.
  */
 export async function exportPassportSheetPdf(
   img: HTMLImageElement,
   preset: PassportPreset,
-  transform: CropTransform
+  transform: CropTransform,
+  copies: 1 | 4 | 8 = 8
 ): Promise<{ blob: Blob; filename: string; count: number }> {
   const { blob: jpgBlob } = await exportPassportJpeg(img, preset, transform);
   const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
@@ -145,16 +146,18 @@ export async function exportPassportSheetPdf(
   const photoH = preset.printHeightMm * MM_TO_PT;
   const gap = 8 * MM_TO_PT;
 
-  const cols = preset.printWidthMm <= 40 ? 4 : 3;
-  const rows = 2;
+  const cols = copies === 1 ? 1 : copies === 4 ? 2 : preset.printWidthMm <= 40 ? 4 : 3;
+  const rows = copies === 1 ? 1 : 2;
 
   const totalW = cols * photoW + (cols - 1) * gap;
   const totalH = rows * photoH + (rows - 1) * gap;
   const startX = (A4_W - totalW) / 2;
   const startY = A4_H - 25 * MM_TO_PT - totalH;
 
+  let placed = 0;
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
+      if (placed >= copies) break;
       const x = startX + c * (photoW + gap);
       const y = startY + (rows - 1 - r) * (photoH + gap);
 
@@ -174,16 +177,16 @@ export async function exportPassportSheetPdf(
         borderColor: rgb(0.75, 0.75, 0.75),
         borderWidth: 0.5,
       });
+      placed++;
     }
   }
 
   const pdfBytes = await pdfDoc.save();
   const blob = new Blob([pdfBytes.slice().buffer], { type: 'application/pdf' });
-  const count = cols * rows;
 
   return {
     blob,
-    filename: `passport_sheet_${preset.printWidthMm}x${preset.printHeightMm}mm_${count}up.pdf`,
-    count,
+    filename: `passport_sheet_${preset.printWidthMm}x${preset.printHeightMm}mm_${placed}up.pdf`,
+    count: placed,
   };
 }
