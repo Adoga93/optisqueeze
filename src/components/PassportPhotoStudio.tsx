@@ -52,8 +52,13 @@ export const PassportPhotoStudio: React.FC = () => {
     const img = new Image();
     img.onload = () => {
       URL.revokeObjectURL(url);
-      // Downscale giant 12MP-48MP phone photos once to max 1600px so mobile dragging never runs out of memory
-      const maxDim = 1600;
+      // Release previous offscreen canvas backing store before allocating a new one
+      if (sourceImage) {
+        sourceImage.width = 0;
+        sourceImage.height = 0;
+      }
+      // Downscale giant 12MP-48MP phone photos once to max 1200px so mobile dragging stays light
+      const maxDim = 1200;
       const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
       const workCanvas = document.createElement('canvas');
       workCanvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
@@ -105,14 +110,18 @@ export const PassportPhotoStudio: React.FC = () => {
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!dragRef.current || !previewCanvasRef.current) return;
-    const rect = previewCanvasRef.current.getBoundingClientRect();
-    const dx = ((e.clientX - dragRef.current.startX) / Math.max(1, rect.width)) * 2;
-    const dy = ((e.clientY - dragRef.current.startY) / Math.max(1, rect.height)) * 2;
+    const drag = dragRef.current;
+    const canvas = previewCanvasRef.current;
+    if (!drag || !canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const dx = ((e.clientX - drag.startX) / Math.max(1, rect.width)) * 2;
+    const dy = ((e.clientY - drag.startY) / Math.max(1, rect.height)) * 2;
+    const nextX = Math.max(-1, Math.min(1, drag.origX + dx));
+    const nextY = Math.max(-1, Math.min(1, drag.origY + dy));
     setTransform((prev) => ({
       ...prev,
-      offsetX: Math.max(-1, Math.min(1, dragRef.current!.origX + dx)),
-      offsetY: Math.max(-1, Math.min(1, dragRef.current!.origY + dy)),
+      offsetX: nextX,
+      offsetY: nextY,
     }));
   };
 
