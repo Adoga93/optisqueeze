@@ -16,7 +16,9 @@ import {
   Eye,
   RefreshCw,
   FolderArchive,
+  UserSquare2,
 } from 'lucide-react';
+import { PassportPhotoStudio } from './PassportPhotoStudio';
 import {
   ConversionCategory,
   PdfToImagesOptions,
@@ -269,7 +271,7 @@ export const ConverterStudio: React.FC = () => {
         </div>
 
         {/* Segmented Tool Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {/* PDF to PPT */}
           <button
             type="button"
@@ -413,9 +415,31 @@ export const ConverterStudio: React.FC = () => {
             <span className="text-xs font-semibold block text-ink">Word to PDF</span>
             <span className="text-[11px] text-ink-subtle block mt-0.5">Document to A4 PDF</span>
           </button>
+
+          {/* Passport Photo */}
+          <button
+            type="button"
+            onClick={() => handleToolChange('passport_photo')}
+            className={`p-3 rounded-lg border text-left transition-all flex flex-col justify-between ${
+              activeTool === 'passport_photo'
+                ? 'bg-elevated border-accent text-ink shadow-sm'
+                : 'bg-surface-alt border-border-subtle/80 text-ink-muted hover:text-ink-secondary hover:border-border-strong'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-2">
+              <UserSquare2 className="w-4 h-4 text-accent" />
+              <span className="text-[10px] text-ink-subtle font-mono">600×800</span>
+            </div>
+            <span className="text-xs font-semibold block text-ink">Passport Photo</span>
+            <span className="text-[11px] text-ink-subtle block mt-0.5">Nigeria / ID &amp; 35×45mm</span>
+          </button>
         </div>
       </div>
 
+      {activeTool === 'passport_photo' ? (
+        <PassportPhotoStudio />
+      ) : (
+        <>
       {/* Tool-specific Settings Bar */}
       <div className="p-4 bg-surface/40 border border-border-subtle rounded-xl flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-4 flex-wrap">
@@ -839,6 +863,8 @@ export const ConverterStudio: React.FC = () => {
             </div>
           )}
         </div>
+      )}
+        </>
       )}
     </div>
   );

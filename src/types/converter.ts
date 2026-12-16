@@ -3,6 +3,7 @@ export type ConversionCategory =
   | 'pdf_to_images'
   | 'images_to_pdf'
   | 'image_format'
+  | 'passport_photo'
   | 'pdf_to_text_docx'
   | 'pptx_to_images'
   | 'pptx_to_pdf'
