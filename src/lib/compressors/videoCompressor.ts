@@ -90,8 +90,20 @@ export async function compressVideo(
   let audioCtx: AudioContext | null = null;
   let canvasStream: MediaStream | null = null;
   let combinedStream: MediaStream | null = null;
+  let wakeLock: { release: () => Promise<void> } | null = null;
 
   try {
+    // Keep screen awake on mobile/laptop while real-time video encoding runs
+    try {
+      const navWithWake = navigator as Navigator & {
+        wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+      };
+      if (navWithWake.wakeLock) {
+        wakeLock = await navWithWake.wakeLock.request('screen');
+      }
+    } catch {
+      // Ignore if wake lock is unsupported or denied
+    }
     // 1. Wait for metadata AND first decodable frame
     await new Promise<void>((resolve, reject) => {
       const timeoutId = setTimeout(
@@ -305,6 +317,24 @@ export async function compressVideo(
         if (finished) return;
         finished = true;
         cleanupLoops();
+
+        const reachedTime = Math.max(lastMediaTime, video.currentTime || 0);
+        if (duration > 5 && !video.ended && reachedTime < duration - 2.0) {
+          if (recorder.state !== 'inactive') {
+            try {
+              recorder.stop();
+            } catch {
+              // ignore
+            }
+          }
+          reject(
+            new Error(
+              `Video encoding stopped early at ${formatTime(reachedTime)} / ${durationStr}. Keep this browser tab open and active during video compression.`
+            )
+          );
+          return;
+        }
+
         // Paint the very last frame before stopping
         try {
           ctx.drawImage(video, 0, 0, targetWidth, targetHeight);
@@ -356,15 +386,26 @@ export async function compressVideo(
         }
       };
 
-      // Stall detector (only fires if playback genuinely freezes for >20s — never cuts off long videos!)
+      // Stall detector (checks video.currentTime directly so background rVFC throttling never false-triggers)
       const stallCheckInterval = setInterval(() => {
         if (finished) return;
-        if (video.ended || video.currentTime >= duration - 0.05) {
+        const current = video.currentTime || 0;
+        if (current > lastMediaTime + 0.01) {
+          lastMediaTime = current;
+          lastProgressAt = performance.now();
+          try {
+            ctx.drawImage(video, 0, 0, targetWidth, targetHeight);
+          } catch {
+            // ignore
+          }
+          updateProgressTelemetry(current);
+        }
+        if (video.ended || current >= duration - 0.05) {
           finishRecording();
           return;
         }
-        if (performance.now() - lastProgressAt > 20000) {
-          // Attempt nudge once before finalizing
+        if (performance.now() - lastProgressAt > 25000) {
+          // Attempt nudge once before aborting with an explicit error
           if (video.paused) {
             video.play().catch(() => finishRecording());
             lastProgressAt = performance.now();
@@ -453,6 +494,9 @@ export async function compressVideo(
     combinedStream?.getTracks().forEach((t) => t.stop());
     if (audioCtx && audioCtx.state !== 'closed') {
       audioCtx.close().catch(() => {});
+    }
+    if (wakeLock) {
+      wakeLock.release().catch(() => {});
     }
     URL.revokeObjectURL(videoUrl);
   }
