@@ -171,10 +171,18 @@ export async function compressVideo(
         maxDim = 854;
       }
     } else {
-      // Never exceed 85% of the source bitrate (prevents inflating an already compressed clip)
-      // while respecting resolution quality floors so footage stays sharp and watchable
-      const capToSource = Math.round(origBitrateBps * (options.mode === 'lossless' ? 0.72 : options.mode === 'extreme' ? 0.35 : 0.52));
-      targetBitrateBps = Math.min(targetBitrateBps, Math.max(capToSource, 900_000));
+      // Never exceed a fraction of the source bitrate (prevents inflating an already-compressed video)
+      const ratio = options.mode === 'lossless' ? 0.72 : options.mode === 'extreme' ? 0.35 : 0.52;
+      const maxVideoBudget = Math.max(150_000, Math.round(origBitrateBps * ratio) - audioBitrateBps);
+      targetBitrateBps = Math.min(targetBitrateBps, maxVideoBudget);
+    }
+
+    // Step down resolution automatically when bitrate budget is tight
+    if (targetBitrateBps < 1_400_000 && maxDim > 1280) {
+      maxDim = 1280;
+    }
+    if (targetBitrateBps < 700_000 && maxDim > 854) {
+      maxDim = 854;
     }
 
     let targetWidth = origWidth;
@@ -194,10 +202,10 @@ export async function compressVideo(
     targetWidth = Math.max(2, targetWidth - (targetWidth % 2));
     targetHeight = Math.max(2, targetHeight - (targetHeight % 2));
 
-    // Apply quality floor unless user explicitly constrained target_size
+    // Apply quality floor ONLY when the source bitrate is high enough to allow it without inflating
     if (options.mode !== 'target_size') {
       const safeFloor = getMinimumSafeBitrateBps(targetWidth, targetHeight);
-      const sourceSafeCap = Math.round(origBitrateBps * 0.85);
+      const sourceSafeCap = Math.max(150_000, Math.round(origBitrateBps * 0.75) - audioBitrateBps);
       targetBitrateBps = Math.max(targetBitrateBps, Math.min(safeFloor, sourceSafeCap));
     }
 

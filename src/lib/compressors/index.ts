@@ -110,21 +110,34 @@ export async function processFileCompression(
     }
 
     const durationMs = Math.round(performance.now() - startTime);
-    const compressedSize = compressedBlob.size;
+    let finalBlob = compressedBlob;
+    let finalName = compressedName;
+
+    // Never return a file larger than the original
+    if (finalBlob.size >= item.originalSize) {
+      finalBlob = item.file;
+      finalName = item.name;
+      stats = {
+        ...stats,
+        details: `Already optimally compressed — kept original (${stats.details || 'no size gain'})`,
+      };
+    }
+
+    const compressedSize = finalBlob.size;
     const savingsBytes = item.originalSize - compressedSize;
     const savingsPercent = Math.max(
       0,
       parseFloat(((savingsBytes / item.originalSize) * 100).toFixed(1))
     );
 
-    const compressedUrl = URL.createObjectURL(compressedBlob);
+    const compressedUrl = URL.createObjectURL(finalBlob);
 
     return {
       status: 'completed',
       progress: 100,
-      compressedBlob,
+      compressedBlob: finalBlob,
       compressedSize,
-      compressedName,
+      compressedName: finalName,
       compressedUrl,
       savingsPercent,
       durationMs,
