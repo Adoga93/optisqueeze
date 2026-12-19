@@ -164,7 +164,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b border-border-subtle bg-[#181613] text-ink-muted font-medium">
+              <tr className="border-b border-border-subtle bg-surface-alt text-ink-muted font-medium">
                 <th className="py-3 px-4">File</th>
                 <th className="py-3 px-3 text-right">Before</th>
                 <th className="py-3 px-3 text-right">After</th>
@@ -180,7 +180,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                 return (
                   <tr
                     key={item.id}
-                    className="hover:bg-[#221F1B]/70 transition-colors group"
+                    className="hover:bg-surface-alt/70 transition-colors group"
                   >
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5 max-w-xs sm:max-w-sm">
@@ -219,7 +219,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                     <td className="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                       {hasCompressed ? (
                         <span className="inline-flex items-center gap-1 text-accent bg-accent/10 px-2 py-0.5 rounded-md font-medium">
-                          -{item.savingsPercent}%
+                          {item.savingsPercent > 0 ? `-${item.savingsPercent}%` : '0%'}
                         </span>
                       ) : (
                         <span className="text-ink-faint">—</span>

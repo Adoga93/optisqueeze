@@ -23,8 +23,10 @@ async function rasterizePdfPages(
 ): Promise<{ blob: Blob; pageCount: number }> {
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(arrayBuffer.slice(0)),
-    cMapUrl: 'https://unpkg.com/pdfjs-dist@6.4.299/cmaps/',
+    cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/cmaps/',
     cMapPacked: true,
+    standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/standard_fonts/',
+    wasmUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/',
   });
 
   const srcDoc = await loadingTask.promise;
@@ -151,7 +153,7 @@ export async function compressPdf(
     const needsImageCompaction =
       options.mode !== 'lossless' &&
       pageCount > 0 &&
-      pageCount <= 80 &&
+      pageCount <= 250 &&
       (structuralSavingsRatio < 0.15 ||
         options.mode === 'extreme' ||
         (targetBytes !== null && bestBlob.size > targetBytes));
