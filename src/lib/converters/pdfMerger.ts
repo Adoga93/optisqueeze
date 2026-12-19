@@ -90,6 +90,7 @@ export async function loadPdfForMerge(
         await page.render({
           canvasContext: ctx,
           viewport,
+          canvas,
         } as unknown as Parameters<typeof page.render>[0]).promise;
 
         thumbnailUrl = canvas.toDataURL('image/jpeg', 0.82);
@@ -188,6 +189,11 @@ async function tryLoadLosslessPdf(bytes: ArrayBuffer): Promise<PDFDocument | nul
     if (!pages || pages.length === 0) {
       return null;
     }
+    // PDFs with Optional Content Groups (layers) or XFA forms often lose content
+    // when copied via pdf-lib; let PDF.js render them reliably instead.
+    if (pdf.catalog.get(PDFName.of('OCProperties'))) {
+      return null;
+    }
     return pdf;
   } catch {
     return null;
@@ -221,6 +227,20 @@ async function tryCopyPageLossless(
 ): Promise<boolean> {
   const pageCount = srcPdf.getPageCount();
   if (sourcePageIndex < 0 || sourcePageIndex >= pageCount) {
+    return false;
+  }
+
+  // Guard against pdf-lib's silent blank-page bug:
+  // If /Resources is inherited from a parent /Pages node (missing on the page dict itself)
+  // or /Contents is missing, pdf-lib copyPages() can silently emit a blank page.
+  try {
+    const rawPage = srcPdf.getPage(sourcePageIndex);
+    const hasOwnResources = Boolean(rawPage.node.get(PDFName.of('Resources')));
+    const hasOwnContents = Boolean(rawPage.node.get(PDFName.of('Contents')));
+    if (!hasOwnResources || !hasOwnContents) {
+      return false;
+    }
+  } catch {
     return false;
   }
 
@@ -316,6 +336,7 @@ async function appendPageViaPdfJs(
   await page.render({
     canvasContext: ctx,
     viewport: renderViewport,
+    canvas,
   } as unknown as Parameters<typeof page.render>[0]).promise;
 
   const jpgBytes = await canvasToJpegBytes(canvas, 0.92);
