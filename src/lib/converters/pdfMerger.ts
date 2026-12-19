@@ -4,7 +4,9 @@ import { PDFDocument, PDFName, degrees, rgb, StandardFonts } from 'pdf-lib';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker;
 
-const CMAP_URL = 'https://unpkg.com/pdfjs-dist@6.4.299/cmaps/';
+const CMAP_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/cmaps/';
+const STANDARD_FONT_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/standard_fonts/';
+const WASM_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/';
 
 export interface MergePageItem {
   uid: string;
@@ -63,6 +65,8 @@ export async function loadPdfForMerge(
     data: new Uint8Array(pdfJsCopy),
     cMapUrl: CMAP_URL,
     cMapPacked: true,
+    standardFontDataUrl: STANDARD_FONT_URL,
+    wasmUrl: WASM_URL,
   });
 
   const pdfDoc = await loadingTask.promise;
@@ -405,6 +409,8 @@ export async function mergePdfPages(
       data: new Uint8Array(src.bytes.slice(0)),
       cMapUrl: CMAP_URL,
       cMapPacked: true,
+      standardFontDataUrl: STANDARD_FONT_URL,
+      wasmUrl: WASM_URL,
     });
     const doc = await loadingTask.promise;
     pdfJsCache.set(docId, { doc, task: loadingTask });
