@@ -219,7 +219,7 @@ export const BatchQueue: React.FC<BatchQueueProps> = ({
                     <td className="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                       {hasCompressed ? (
                         <span className="inline-flex items-center gap-1 text-accent bg-accent/10 px-2 py-0.5 rounded-md font-medium">
-                          {item.savingsPercent > 0 ? `-${item.savingsPercent}%` : '0%'}
+                          {(item.savingsPercent ?? 0) > 0 ? `-${item.savingsPercent}%` : '0%'}
                         </span>
                       ) : (
                         <span className="text-ink-faint">—</span>
