@@ -153,7 +153,6 @@ export async function compressPdf(
     const needsImageCompaction =
       options.mode !== 'lossless' &&
       pageCount > 0 &&
-      pageCount <= 250 &&
       (structuralSavingsRatio < 0.15 ||
         options.mode === 'extreme' ||
         (targetBytes !== null && bestBlob.size > targetBytes));
